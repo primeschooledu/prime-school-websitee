@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+
+>
+
+  <title>Staff Directory | Prime School</title>
+
+<meta
+name="description"
+content="Official staff directory for Prime School in Ohangaron, Tashkent Region, Uzbekistan."
+
+>
+
+  <link
+    rel="stylesheet"
+    href="../css/style.css"
+  >
+
+  <style>
+    .staff-directory-message {
+      grid-column: 1 / -1;
+      padding: 28px;
+      border: 1px solid #dce5f2;
+      border-radius: 16px;
+      background: #ffffff;
+      color: #50627d;
+      text-align: center;
+    }
+
+    .staff-directory-message.error {
+      border-color: rgba(198, 40, 40, 0.2);
+      background: rgba(198, 40, 40, 0.06);
+      color: #a51f1f;
+    }
+
+    .staff-photo {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 20px;
+      overflow: hidden;
+      border-radius: 50%;
+      background: #edf3ff;
+      box-shadow: 0 10px 25px rgba(7, 62, 181, 0.12);
+    }
+
+    .staff-photo img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .staff-subjects {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin: 15px 0;
+    }
+
+    .staff-subject-badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 100px;
+      background: rgba(7, 62, 181, 0.08);
+      color: #073eb5;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .staff-card-description {
+      margin-top: 17px;
+      color: #50627d;
+      line-height: 1.7;
+    }
+
+    .staff-card .staff-contact-list:empty {
+      display: none;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <header class="site-header">
+
+```
+<div class="container navbar">
+
+  <a
+    href="../index.html"
+    class="brand"
+  >
+
+    <img
+      src="../assets/images/prime-school-logo.jpg"
+      alt="Prime School logo"
+      class="brand-logo"
+    >
+
+    <div class="brand-text">
+
+      <strong>
+        Prime School
+      </strong>
+
+      <span>
+        Ohangaron, Uzbekistan
+      </span>
+
+    </div>
+
+  </a>
+
+  <button
+    class="menu-button"
+    id="menuButton"
+    type="button"
+    aria-label="Open navigation menu"
+    aria-expanded="false"
+    aria-controls="mainNavigation"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav
+    class="main-navigation"
+    id="mainNavigation"
+  >
+
+    <a href="../index.html">
+      Home
+    </a>
+
+    <a href="about.html">
+      About
+    </a>
+
+    <a href="courses.html">
+      Courses
+    </a>
+
+    <a
+      href="staff.html"
+      class="active"
+    >
+      Staff Directory
+    </a>
+
+    <a href="testing-facilities.html">
+      Testing Facilities
+    </a>
+
+    <a href="contact.html">
+      Contact
+    </a>
+
+  </nav>
+
+</div>
+```
+
+  </header>
+
+  <main>
+
+```
+<section class="page-hero">
+
+  <div class="container page-hero-content">
+
+    <p class="page-label">
+      Official institutional directory
+    </p>
+
+    <h1>
+      Staff Directory
+    </h1>
+
+    <p>
+      Meet the teachers, administrators, and staff responsible for
+      academic instruction, institutional communication, school
+      operations, student services, and testing administration at
+      Prime School.
+    </p>
+
+  </div>
+
+</section>
+
+<section class="section">
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <div>
+
+        <p class="section-label">
+          Our team
+        </p>
+
+        <h2>
+          Official Prime School staff
+        </h2>
+
+      </div>
+
+      <p class="section-introduction">
+        Staff information is maintained by the Prime School
+        administration. Official institutional correspondence uses
+        email addresses ending in
+        <strong>@primeschooledu.uz</strong>.
+      </p>
+
+    </div>
+
+    <div
+      class="staff-grid"
+      id="publicStaffGrid"
+      aria-live="polite"
+    >
+
+      <div class="staff-directory-message">
+        Loading Prime School staff...
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section values-section">
+
+  <div class="container communication-notice">
+
+    <div class="communication-icon">
+      ✓
+    </div>
+
+    <div>
+
+      <h2>
+        Staff verification
+      </h2>
+
+      <p>
+        Official Prime School staff correspondence is sent only
+        through institution-specific email addresses ending in
+        <strong>@primeschooledu.uz</strong>. This directory is
+        maintained for official institutional verification.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section contact-section">
+
+  <div class="container contact-card">
+
+    <div>
+
+      <p class="section-label">
+        Official enquiries
+      </p>
+
+      <h2>
+        Contact Prime School administration
+      </h2>
+
+      <p>
+        For institutional enquiries, staff verification, courses,
+        registration, or testing information, contact us through
+        our official channels.
+      </p>
+
+    </div>
+
+    <a
+      href="contact.html"
+      class="button button-blue"
+    >
+      Contact Information
+    </a>
+
+  </div>
+
+</section>
+```
+
+  </main>
+
+  <footer class="site-footer">
+
+```
+<div class="container footer-grid">
+
+  <div class="footer-brand">
+
+    <img
+      src="../assets/images/prime-school-logo.jpg"
+      alt="Prime School logo"
+    >
+
+    <div>
+
+      <strong>
+        Prime School
+      </strong>
+
+      <p>
+        Yuksalish shu yerdan boshlanadi
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="footer-links">
+
+    <a href="../index.html">
+      Home
+    </a>
+
+    <a href="about.html">
+      About
+    </a>
+
+    <a href="courses.html">
+      Courses
+    </a>
+
+    <a href="staff.html">
+      Staff
+    </a>
+
+    <a href="testing-facilities.html">
+      Testing Facilities
+    </a>
+
+    <a href="contact.html">
+      Contact
+    </a>
+
+  </div>
+
+  <div class="footer-location">
+
+    <strong>
+      Contact
+    </strong>
+
+    <p>
+      <a href="mailto:info@primeschooledu.uz">
+        info@primeschooledu.uz
+      </a>
+    </p>
+
+    <p>
+      <a href="tel:+998959586887">
+        +998 95 958 68 87
+      </a>
+    </p>
+
+    <p>
+      <a
+        href="https://www.instagram.com/primeschool_/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Instagram: @primeschool_
+      </a>
+    </p>
+
+    <p>
+      Ohangaron, Tashkent Region
+    </p>
+
+  </div>
+
+</div>
+
+<div class="container footer-bottom">
+
+  <p>
+    © <span id="currentYear"></span> Prime School.
+    All rights reserved.
+  </p>
+
+  <p>
+    Official institutional website
+  </p>
+
+</div>
+```
+
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="../js/supabase-config.js"></script>
+
+  <script src="../js/script.js"></script>
+
+  <script src="../js/public-staff.js"></script>
+
+</body>
+</html>

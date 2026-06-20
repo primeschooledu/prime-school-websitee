@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kurslar | Prime School</title>
+  <meta name="description" content="Prime School'dagi matematika, ingliz tili, rus tili, IT, biologiya, kimyo, tarix, arab tili, turk tili, mental arifmetika, SAT, IELTS, CEFR va College Prep kurslari.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <style>
+    .courses-status {
+      grid-column: 1 / -1;
+      padding: 32px 20px;
+      border: 1px solid #dce5f2;
+      border-radius: 16px;
+      background: #ffffff;
+      color: #53627a;
+      text-align: center;
+    }
+    .course-image-placeholder {
+      width: 100%;
+      min-height: 220px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #073eb5, #1d5ee1);
+      color: #ffffff;
+      font-size: 34px;
+      font-weight: 900;
+    }
+    .course-card[data-category].hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container navbar">
+
+      <a href="../index.html" class="brand">
+        <img src="../../assets/images/prime-school-logo.jpg" alt="Prime School logosi" class="brand-logo">
+        <div class="brand-text">
+          <strong>Prime School</strong>
+          <span>Ohangaron, O'zbekiston</span>
+        </div>
+      </a>
+
+      <button class="menu-button" id="menuButton" type="button" aria-label="Navigatsiya menyusini ochish" aria-expanded="false" aria-controls="mainNavigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-navigation" id="mainNavigation">
+        <a href="../index.html">Bosh sahifa</a>
+        <a href="about.html">Biz haqimizda</a>
+        <a href="courses.html" class="active">Kurslar</a>
+        <a href="staff.html">Xodimlar</a>
+        <a href="testing-facilities.html">Test xonalari</a>
+        <a href="contact.html">Bog'lanish</a>
+      </nav>
+
+      <div class="language-switcher">
+        <a href="../../pages/courses.html" class="language-link" aria-label="English">EN</a>
+        <a href="courses.html" class="language-link active" aria-label="O'zbekcha">UZ</a>
+        <a href="../../ru/pages/courses.html" class="language-link" aria-label="Русский">RU</a>
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-hero">
+      <div class="container page-hero-content">
+        <p class="page-label">Akademik va til dasturlari</p>
+        <h1>Prime School kurslari</h1>
+        <p>Akademik fanlar, xorijiy tillar, axborot texnologiyalari, xalqaro imtihonlarga tayyorlov va universitetga kirish bo'yicha dasturlarimiz bilan tanishing.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+
+        <div class="section-heading">
+          <div>
+            <p class="section-label">Bizning dasturlar</p>
+            <h2>Akademik rivojlanish va kelajakdagi muvaffaqiyat uchun kurslar</h2>
+          </div>
+          <p class="section-introduction">Prime School maktab o'quvchilari, til o'rganuvchilar, xalqaro imtihon topshiruvchilar va xorijiy universitetlarga tayyorlanayotgan o'quvchilar uchun tizimli kurslarni taklif qiladi.</p>
+        </div>
+
+        <div class="course-filter-buttons" id="courseFilterButtons">
+          <button class="course-filter-button active" data-filter="all" type="button">Barcha kurslar</button>
+          <button class="course-filter-button" data-filter="academic" type="button">Akademik fanlar</button>
+          <button class="course-filter-button" data-filter="language" type="button">Tillar</button>
+          <button class="course-filter-button" data-filter="technology" type="button">Texnologiya</button>
+          <button class="course-filter-button" data-filter="exams" type="button">Imtihonga tayyorlov</button>
+        </div>
+
+        <div class="courses-grid" id="coursesGrid">
+
+          <article class="course-card" data-category="academic">
+            <div class="course-image-wrapper">
+              <img src="../../assets/images/courses/math.jpg" alt="Prime School matematika kursi" class="course-image">
+              <span class="course-category">Akademik fan</span>
+            </div>
+            <div class="course-card-content">
+              <h3>Matematika</h3>
+              <p>Arifmetika, algebra, geometriya, mantiqiy fikrlash, masala yechish va maktab dasturi bo'yicha tayyorlov.</p>
+              <a href="contact.html">Matematika kursi haqida &rarr;</a>
+            </div>
+          </article>
+
+          <article class="course-card" data-category="language">
+            <div class="course-image-wrapper">
+              <img src="../../assets/images/courses/russian.jpg" alt="Prime School rus tili kursi" class="course-image">
+              <span class="course-category">Til kursi</span>
+            </div>
+            <div class="course-card-content">
+              <h3>Rus tili</h3>
+              <p>Gapirish, grammatika, lug'at, o'qish, yozish, talaffuz va kundalik muloqot ko'nikmalarini rivojlantirish.</p>
+              <a href="contact.html">Rus tili kursi haqida &rarr;</a>
+            </div>
+          </article>
+
+          <article class="course-card" data-category="language">
+            <div class="course-image-wrapper">
+              <img src="../../assets/images/courses/english.jpg" alt="Prime School ingliz tili kursi" class="course-image">
+              <span class="course-category">Til kursi</span>
+            </div>
+            <div class="course-card-content">
+              <h3>Ingliz tili</h3>
+              <p>Speaking, Listening, Reading, Writing, grammatika, lug'at va erkin muloqot ko'nikmalarini rivojlantirish.</p>
+              <a href="contact.html">Ingliz tili kursi haqida &rarr;</a>
+            </div>
+          </article>
+
+          <article class="course-card" data-category="technology">
+            <div class="course-image-wrapper">
+              <img src="../../assets/images/courses/it.jpg" alt="Prime School IT kursi" class="course-image">
+              <span class="course-category">Texnologiya</span>
+            </div>
+            <div class="course-card-content">
+              <h3>Axborot texnologiyalari</h3>
+              <p>Kompyuter savodxonligi, raqamli vositalar, ofis dasturlari, internet xavfsizligi va dasturlash asoslari.</p>
+              <a href="contact.html">IT kursi haqida &rarr;</a>
+            </div>
+          </article>
+
+          <article class="course-card" data-category="academic">
+            <div class="course-image-wrapper">
+              <img src="../../assets/images/courses/biology.jpg" alt="Prime School biologiya kursi" class="course-image">
+              <span class="course-category">Akademik fan</span>
+            </div>
+            <div class="course-card-content">
+              <h3>Biologiya</h3>
+              <p>Hujayralar, genetika, inson biologiyasi, tirik organizmlar, ekotizimlar va maktab imtihonlariga tayyorlov.</p>
+              <a href="contact.html">Biologiya kursi haqida &rarr;</a>
+            </div>
+          </article>
+
+          <article class="course-card" data-category="academic">
+            <div class="course-image-wrapper">
+              <img src="../../assets/images/courses/chemistry.jpg" alt="Prime School kimyo kursi" class="course-image">
+              <span class="course-category">Akademik fan</span>
+            </div>
+            <div class="course-card-content">
+              <h3>Kimyo</h3>
+              <p>Atomlar, elementlar, birikmalar, kimyoviy reaksiyalar, formulalar, hisob-kitoblar va laboratoriya tushunchalari.</p>
+              <a href="contact.html">Kimyo kursi haqida &rarr;</a>
+            </div>
+          </article>
+
+          <article class="course-card" data-category="academic">
+            <div class="course-image-wrapper">
+              <img src="../../assets/images/courses/history.jpg" alt="Prime School tarix kursi" class="course-image">
+              <span class="course-category">Akademik fan</span>
+            </div>
+            <div class="course-card-content">
+              <h3>Tarix</h3>
+              <p>Sivilizatsiyalar, muhim tarixiy voqealar, manbalarni tahlil qilish, xronologiya va tarixiy fikrlash.</p>
+              <a href="contact.html">Tarix kursi haqida &rarr;</a>
+            </div>
+          </article>
+
+          <article class="course-card" data-category="language">
+            <div class="course-image-wrapper">
+              <img src="../../assets/images/courses/arabic.jpg" alt="Prime School arab tili kursi" class="course-image">
+              <span class="course-category">Til kursi</span>
+            </div>
+            <div class="course-card-content">
+              <h3>Arab tili</h3>
+              <p>Alifbo, talaffuz, lug'at, grammatika, o'qish, yozish va amaliy muloqot ko'nikmalarini o'rganish.</p>
+              <a href="contact.html">Arab tili kursi haqida &rarr;</a>
+            </div>
+          </article>
+
+          <article class="course-card" data-category="language">
+            <div class="course-image-wrapper">
+              <img src="../../assets/images/courses/turkish.jpg" alt="Prime School turk tili kursi" class="course-image">
+              <span class="course-category">Til kursi</span>
+            </div>
+            <div class="course-card-content">
+              <h3>Turk tili</h3>
+              <p>Kundalik muloqot, grammatika, talaffuz, lug'at, o'qish, tinglash va yozish ko'nikmalarini rivojlantirish.</p>
+              <a href="contact.html">Turk tili kursi haqida &rarr;</a>
+            </div>
+          </article>
+
+          <article class="course-card" data-category="academic">
+            <div class="course-image-wrapper">
+              <img src="../../assets/images/courses/mental-arithmetic.jpg" alt="Prime School mental arifmetika kursi" class="course-image">
+              <span class="course-category">Akademik fan</span>
+            </div>
+            <div class="course-card-content">
+              <h3>Mental arifmetika</h3>
+              <p>Diqqat, xotira, hisoblash tezligi, sonlar bilan ishlash va mantiqiy fikrlash qobiliyatini rivojlantirish.</p>
+              <a href="contact.html">Mental arifmetika haqida &rarr;</a>
+            </div>
+          </article>
+
+          <article class="course-card" data-category="exams">
+            <div class="course-image-wrapper">
+              <img src="../../assets/images/courses/sat.jpg" alt="Prime School SAT tayyorlov kursi" class="course-image">
+              <span class="course-category">Imtihonga tayyorlov</span>
+            </div>
+            <div class="course-card-content">
+              <h3>SAT tayyorlov</h3>
+              <p>Reading and Writing, Mathematics, raqamli imtihon strategiyalari, vaqt bilan ishlash va sinov testlari.</p>
+              <a href="contact.html">SAT kursi haqida &rarr;</a>
+            </div>
+          </article>
+
+          <article class="course-card" data-category="exams">
+            <div class="course-image-wrapper">
+              <img src="../../assets/images/courses/ielts.png" alt="Prime School IELTS tayyorlov kursi" class="course-image">
+              <span class="course-category">Imtihonga tayyorlov</span>
+            </div>
+            <div class="course-card-content">
+              <h3>IELTS tayyorlov</h3>
+              <p>Listening, Reading, Writing va Speaking bo'limlari, strategiyalar, o'qituvchi tahlili va mock imtihonlar.</p>
+              <a href="contact.html">IELTS kursi haqida &rarr;</a>
+            </div>
+          </article>
+
+          <article class="course-card" data-category="exams">
+            <div class="course-image-wrapper">
+              <img src="../../assets/images/courses/cefr.jpg" alt="Prime School CEFR tayyorlov kursi" class="course-image">
+              <span class="course-category">Imtihonga tayyorlov</span>
+            </div>
+            <div class="course-card-content">
+              <h3>CEFR tayyorlov</h3>
+              <p>Boshlang'ich darajadan yuqori darajagacha CEFR standartlariga mos ingliz tili va imtihonga tayyorlov dasturi.</p>
+              <a href="contact.html">CEFR kursi haqida &rarr;</a>
+            </div>
+          </article>
+
+          <article class="course-card" data-category="exams">
+            <div class="course-image-wrapper">
+              <img src="../../assets/images/courses/college-prep.jpg" alt="Prime School College Prep dasturi" class="course-image">
+              <span class="course-category">Universitetga tayyorlov</span>
+            </div>
+            <div class="course-card-content">
+              <h3>College Preparation</h3>
+              <p>Universitet tanlash, ariza strategiyasi, insholar, akademik hujjatlar, grantlar va intervyuga tayyorlanish.</p>
+              <a href="contact.html">College Prep haqida &rarr;</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section">
+      <div class="container contact-card">
+        <div>
+          <p class="section-label">Kursga ro'yxatdan o'tish</p>
+          <h2>Maqsadingizga mos kursni tanlang</h2>
+          <p>Kurslar jadvali, to'lovlar, yosh guruhlari, daraja aniqlash testi, mavjud guruhlar va ro'yxatdan o'tish haqida ma'lumot oling.</p>
+        </div>
+        <a href="contact.html" class="button button-blue">Prime School bilan bog'lanish</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+
+      <div class="footer-brand">
+        <img src="../../assets/images/prime-school-logo.jpg" alt="Prime School logosi">
+        <div>
+          <strong>Prime School</strong>
+          <p>Yuksalish shu yerdan boshlanadi</p>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="../index.html">Bosh sahifa</a>
+        <a href="about.html">Biz haqimizda</a>
+        <a href="courses.html">Kurslar</a>
+        <a href="staff.html">Xodimlar</a>
+        <a href="testing-facilities.html">Test xonalari</a>
+        <a href="contact.html">Bog'lanish</a>
+      </div>
+
+      <div class="footer-location">
+        <strong>Aloqa</strong>
+        <p><a href="mailto:info@primeschooledu.uz">info@primeschooledu.uz</a></p>
+        <p><a href="tel:+998959586887">+998 95 958 68 87</a></p>
+        <p><a href="https://www.instagram.com/primeschool_/" target="_blank" rel="noopener noreferrer">Instagram: @primeschool_</a></p>
+        <p>Ohangaron, Toshkent viloyati</p>
+      </div>
+
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="currentYear"></span> Prime School. Barcha huquqlar himoyalangan.</p>
+      <p>Rasmiy muassasa veb-sayti</p>
+    </div>
+  </footer>
+
+  <script src="../../js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var filterButtons = document.getElementById("courseFilterButtons");
+      var cards = document.querySelectorAll(".courses-grid .course-card");
+
+      if (!filterButtons) return;
+
+      filterButtons.addEventListener("click", function (event) {
+        var button = event.target.closest(".course-filter-button");
+        if (!button) return;
+
+        var filter = button.getAttribute("data-filter") || "all";
+
+        filterButtons.querySelectorAll(".course-filter-button").forEach(function (btn) {
+          btn.classList.remove("active");
+        });
+        button.classList.add("active");
+
+        cards.forEach(function (card) {
+          if (filter === "all" || card.getAttribute("data-category") === filter) {
+            card.style.display = "";
+          } else {
+            card.style.display = "none";
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

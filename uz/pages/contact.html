@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+
+>
+
+  <title>Bog‘lanish | Prime School</title>
+
+<meta
+name="description"
+content="Prime School rasmiy aloqa ma’lumotlari va kurslarga ro‘yxatdan o‘tish formasi."
+
+>
+
+  <link
+    rel="stylesheet"
+    href="../../css/style.css"
+  >
+
+  <style>
+    .application-section {
+      background: #f5f8fd;
+    }
+
+    .application-layout {
+      display: grid;
+      grid-template-columns:
+        minmax(0, 0.85fr)
+        minmax(420px, 1.15fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .application-introduction h2 {
+      margin-bottom: 16px;
+    }
+
+    .application-introduction > p {
+      color: #53627a;
+      line-height: 1.75;
+    }
+
+    .application-benefits {
+      display: grid;
+      gap: 13px;
+      margin-top: 25px;
+    }
+
+    .application-benefit {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 15px;
+      border: 1px solid #dce5f2;
+      border-radius: 12px;
+      background: #ffffff;
+    }
+
+    .application-benefit-icon {
+      width: 31px;
+      height: 31px;
+      flex: 0 0 31px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(7, 62, 181, 0.1);
+      color: #073eb5;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .application-benefit strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #082b69;
+    }
+
+    .application-benefit p {
+      margin: 0;
+      color: #65748a;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .course-application-card {
+      padding: 28px;
+      border: 1px solid #dce5f2;
+      border-radius: 18px;
+      background: #ffffff;
+      box-shadow: 0 18px 45px rgba(17, 47, 94, 0.08);
+    }
+
+    .course-application-card h2 {
+      margin-bottom: 7px;
+      color: #082b69;
+    }
+
+    .course-application-card > p {
+      margin-bottom: 23px;
+      color: #65748a;
+      line-height: 1.6;
+    }
+
+    .course-application-form {
+      display: grid;
+      gap: 17px;
+    }
+
+    .application-form-grid {
+      display: grid;
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .application-form-group {
+      display: grid;
+      gap: 7px;
+    }
+
+    .application-form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .application-form-group label {
+      color: #082b69;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .application-form-group input,
+    .application-form-group select,
+    .application-form-group textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 14px;
+      border: 1px solid #cfdaea;
+      border-radius: 10px;
+      outline: none;
+      background: #ffffff;
+      color: #17243a;
+      font: inherit;
+    }
+
+    .application-form-group textarea {
+      min-height: 115px;
+      padding-top: 13px;
+      padding-bottom: 13px;
+      resize: vertical;
+    }
+
+    .application-form-group input:focus,
+    .application-form-group select:focus,
+    .application-form-group textarea:focus {
+      border-color: #073eb5;
+      box-shadow:
+        0 0 0 4px rgba(7, 62, 181, 0.08);
+    }
+
+    .application-consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: #53627a;
+      font-size: 12px;
+      line-height: 1.55;
+      cursor: pointer;
+    }
+
+    .application-consent input {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 17px;
+      margin-top: 2px;
+      accent-color: #073eb5;
+    }
+
+    .course-application-submit {
+      width: 100%;
+      min-height: 50px;
+      border: 1px solid #073eb5;
+      border-radius: 10px;
+      background: #073eb5;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .course-application-submit:hover {
+      border-color: #052b7a;
+      background: #052b7a;
+    }
+
+    .course-application-submit:disabled {
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
+
+    .course-application-message {
+      display: none;
+      padding: 13px 15px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .course-application-message:not(:empty) {
+      display: block;
+    }
+
+    .course-application-message.success {
+      border: 1px solid rgba(21, 128, 61, 0.2);
+      background: rgba(21, 128, 61, 0.08);
+      color: #15733b;
+    }
+
+    .course-application-message.error {
+      border: 1px solid rgba(185, 28, 28, 0.2);
+      background: rgba(185, 28, 28, 0.07);
+      color: #a51f1f;
+    }
+
+    @media (max-width: 900px) {
+      .application-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .application-form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .application-form-group.full-width {
+        grid-column: auto;
+      }
+
+      .course-application-card {
+        padding: 21px;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <header class="site-header">
+
+```
+<div class="container navbar">
+
+  <a
+    href="../index.html"
+    class="brand"
+  >
+
+    <img
+      src="../../assets/images/prime-school-logo.jpg"
+      alt="Prime School logosi"
+      class="brand-logo"
+    >
+
+    <div class="brand-text">
+
+      <strong>
+        Prime School
+      </strong>
+
+      <span>
+        Ohangaron, O‘zbekiston
+      </span>
+
+    </div>
+
+  </a>
+
+  <button
+    class="menu-button"
+    id="menuButton"
+    type="button"
+    aria-label="Navigatsiya menyusini ochish"
+    aria-expanded="false"
+    aria-controls="mainNavigation"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav
+    class="main-navigation"
+    id="mainNavigation"
+  >
+
+    <a href="../index.html">
+      Bosh sahifa
+    </a>
+
+    <a href="about.html">
+      Biz haqimizda
+    </a>
+
+    <a href="courses.html">
+      Kurslar
+    </a>
+
+    <a href="staff.html">
+      Xodimlar
+    </a>
+
+    <a href="testing-facilities.html">
+      Test xonalari
+    </a>
+
+    <a
+      href="contact.html"
+      class="active"
+    >
+      Bog‘lanish
+    </a>
+
+  </nav>
+
+  <div class="language-switcher">
+
+    <a
+      href="../../pages/contact.html"
+      class="language-link"
+      aria-label="English"
+    >
+      EN
+    </a>
+
+    <a
+      href="contact.html"
+      class="language-link active"
+      aria-label="O‘zbekcha"
+    >
+      UZ
+    </a>
+
+    <a
+      href="../../ru/pages/contact.html"
+      class="language-link"
+      aria-label="Русский"
+    >
+      RU
+    </a>
+
+  </div>
+
+</div>
+```
+
+  </header>
+
+  <main>
+
+```
+<section class="page-hero">
+
+  <div class="container page-hero-content">
+
+    <p class="page-label">
+      Rasmiy aloqa
+    </p>
+
+    <h1>
+      Prime School bilan bog‘laning
+    </h1>
+
+    <p>
+      Kurslar, muassasa, xodimlar va test xonalari bo‘yicha rasmiy
+      ma’lumot olish uchun ma’muriyatimizga murojaat qiling.
+    </p>
+
+  </div>
+
+</section>
+
+<section class="section">
+
+  <div class="container contact-page-grid">
+
+    <div class="contact-information">
+
+      <p class="section-label">
+        Aloqa ma’lumotlari
+      </p>
+
+      <h2>
+        Ma’muriyatimiz bilan bog‘laning
+      </h2>
+
+      <p class="contact-introduction">
+        Umumiy savollar, kurslar, muassasani tasdiqlash va test
+        sharoitlari bo‘yicha quyidagi rasmiy aloqa vositalaridan
+        foydalaning.
+      </p>
+
+      <div class="contact-details">
+
+        <article class="contact-detail-card">
+
+          <div class="contact-detail-icon">
+            @
+          </div>
+
+          <div>
+
+            <span>
+              Umumiy email
+            </span>
+
+            <a href="mailto:info@primeschooledu.uz">
+              info@primeschooledu.uz
+            </a>
+
+          </div>
+
+        </article>
+
+        <article class="contact-detail-card">
+
+          <div class="contact-detail-icon">
+            ⌖
+          </div>
+
+          <div>
+
+            <span>
+              Manzil
+            </span>
+
+            <strong>
+              Ohangaron, Toshkent viloyati, O‘zbekiston
+            </strong>
+
+          </div>
+
+        </article>
+
+        <article class="contact-detail-card">
+
+          <div class="contact-detail-icon">
+            ☎
+          </div>
+
+          <div>
+
+            <span>
+              Telefon
+            </span>
+
+            <a href="tel:+998959586887">
+              +998 95 958 68 87
+            </a>
+
+          </div>
+
+        </article>
+
+        <article class="contact-detail-card">
+
+          <div class="contact-detail-icon">
+            IG
+          </div>
+
+          <div>
+
+            <span>
+              Instagram
+            </span>
+
+            <a
+              href="https://www.instagram.com/primeschool_/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              @primeschool_
+            </a>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </div>
+
+    <aside class="official-contact-card">
+
+      <div class="official-contact-header">
+
+        <img
+          src="../../assets/images/prime-school-logo.jpg"
+          alt="Prime School logosi"
+        >
+
+        <div>
+
+          <span>
+            Rasmiy muassasa
+          </span>
+
+          <strong>
+            Prime School
+          </strong>
+
+        </div>
+
+      </div>
+
+      <div class="official-contact-body">
+
+        <div class="official-contact-row">
+          <span>Muassasa</span>
+          <strong>Prime School</strong>
+        </div>
+
+        <div class="official-contact-row">
+          <span>Shahar</span>
+          <strong>Ohangaron</strong>
+        </div>
+
+        <div class="official-contact-row">
+          <span>Viloyat</span>
+          <strong>Toshkent viloyati</strong>
+        </div>
+
+        <div class="official-contact-row">
+          <span>Davlat</span>
+          <strong>O‘zbekiston</strong>
+        </div>
+
+        <div class="official-contact-row">
+
+          <span>
+            Email
+          </span>
+
+          <a href="mailto:info@primeschooledu.uz">
+            info@primeschooledu.uz
+          </a>
+
+        </div>
+
+        <div class="official-contact-row">
+
+          <span>
+            Telefon
+          </span>
+
+          <a href="tel:+998959586887">
+            +998 95 958 68 87
+          </a>
+
+        </div>
+
+      </div>
+
+      <a
+        href="mailto:info@primeschooledu.uz"
+        class="button button-yellow contact-email-button"
+      >
+        Email yuborish
+      </a>
+
+    </aside>
+
+  </div>
+
+</section>
+
+<section class="section application-section">
+
+  <div class="container application-layout">
+
+    <div class="application-introduction">
+
+      <p class="section-label">
+        Kursga qabul
+      </p>
+
+      <h2>
+        Kursga onlayn ariza yuboring
+      </h2>
+
+      <p>
+        Quyidagi formani to‘ldiring. Prime School ma’muriyati
+        arizangizni ko‘rib chiqib, siz bilan telefon orqali
+        bog‘lanadi.
+      </p>
+
+      <div class="application-benefits">
+
+        <div class="application-benefit">
+
+          <div class="application-benefit-icon">
+            01
+          </div>
+
+          <div>
+
+            <strong>
+              Kursni tanlang
+            </strong>
+
+            <p>
+              Mavjud faol kurslardan o‘zingizga mosini tanlang.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="application-benefit">
+
+          <div class="application-benefit-icon">
+            02
+          </div>
+
+          <div>
+
+            <strong>
+              Ma’lumotlaringizni kiriting
+            </strong>
+
+            <p>
+              Telefon raqamingizni to‘g‘ri yozganingizga ishonch hosil qiling.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="application-benefit">
+
+          <div class="application-benefit-icon">
+            03
+          </div>
+
+          <div>
+
+            <strong>
+              Ma’muriyat javobini kuting
+            </strong>
+
+            <p>
+              Xodimlarimiz kurs jadvali va to‘lov haqida ma’lumot beradi.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="course-application-card">
+
+      <h2>
+        Kursga ariza
+      </h2>
+
+      <p>
+        Yulduzcha bilan belgilangan maydonlar majburiy.
+      </p>
+
+      <form
+        id="courseApplicationForm"
+        class="course-application-form"
+        novalidate
+      >
+
+        <div class="application-form-grid">
+
+          <div class="application-form-group full-width">
+
+            <label for="applicationFullName">
+              To‘liq ism va familiya *
+            </label>
+
+            <input
+              type="text"
+              id="applicationFullName"
+              name="full_name"
+              autocomplete="name"
+              required
+            >
+
+          </div>
+
+          <div class="application-form-group">
+
+            <label for="applicationStudentPhone">
+              Telefon raqamingiz *
+            </label>
+
+            <input
+              type="tel"
+              id="applicationStudentPhone"
+              name="student_phone"
+              placeholder="+998 90 123 45 67"
+              autocomplete="tel"
+              required
+            >
+
+          </div>
+
+          <div class="application-form-group">
+
+            <label for="applicationParentPhone">
+              Ota-ona telefon raqami
+            </label>
+
+            <input
+              type="tel"
+              id="applicationParentPhone"
+              name="parent_phone"
+              placeholder="+998 90 123 45 67"
+            >
+
+          </div>
+
+          <div class="application-form-group">
+
+            <label for="applicationAge">
+              Yosh
+            </label>
+
+            <input
+              type="number"
+              id="applicationAge"
+              name="age"
+              min="5"
+              max="100"
+            >
+
+          </div>
+
+          <div class="application-form-group">
+
+            <label for="applicationPreferredTime">
+              Qulay vaqt
+            </label>
+
+            <select
+              id="applicationPreferredTime"
+              name="preferred_time"
+            >
+              <option value="">
+                Vaqtni tanlang
+              </option>
+
+              <option value="morning">
+                Ertalab
+              </option>
+
+              <option value="afternoon">
+                Tushdan keyin
+              </option>
+
+              <option value="evening">
+                Kechqurun
+              </option>
+
+              <option value="flexible">
+                Farqi yo‘q
+              </option>
+            </select>
+
+          </div>
+
+          <div class="application-form-group full-width">
+
+            <label for="applicationCourse">
+              Kurs *
+            </label>
+
+            <select
+              id="applicationCourse"
+              name="course_name"
+              required
+            >
+              <option value="">
+                Kurslar yuklanmoqda...
+              </option>
+            </select>
+
+          </div>
+
+          <div class="application-form-group full-width">
+
+            <label for="applicationMessage">
+              Qo‘shimcha ma’lumot
+            </label>
+
+            <textarea
+              id="applicationMessage"
+              name="message"
+              placeholder="Darajangiz, maqsadingiz yoki sizga qulay vaqt haqida yozishingiz mumkin."
+            ></textarea>
+
+          </div>
+
+        </div>
+
+        <input
+          type="hidden"
+          name="language"
+          value="uz"
+        >
+
+        <label class="application-consent">
+
+          <input
+            type="checkbox"
+            name="consent"
+            required
+          >
+
+          <span>
+            Kiritgan ma’lumotlarim to‘g‘ri ekanini tasdiqlayman va
+            Prime School ma’muriyati men bilan bog‘lanishiga roziman.
+          </span>
+
+        </label>
+
+        <div
+          id="courseApplicationMessage"
+          class="course-application-message"
+          role="alert"
+          aria-live="polite"
+        ></div>
+
+        <button
+          type="submit"
+          id="courseApplicationSubmitButton"
+          class="course-application-submit"
+        >
+          Arizani yuborish
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section social-section">
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <div>
+
+        <p class="section-label">
+          Rasmiy onlayn sahifalar
+        </p>
+
+        <h2>
+          Prime School’ni kuzating
+        </h2>
+
+      </div>
+
+      <p class="section-introduction">
+        Yangiliklar, e’lonlar va ta’lim tadbirlari haqida ma’lumot
+        olish uchun rasmiy sahifalarimizni kuzating.
+      </p>
+
+    </div>
+
+    <div class="social-grid">
+
+      <a
+        href="https://www.instagram.com/primeschool_/"
+        class="social-card"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+
+        <div class="social-icon">
+          IG
+        </div>
+
+        <div>
+
+          <strong>
+            Instagram
+          </strong>
+
+          <span>
+            @primeschool_
+          </span>
+
+        </div>
+
+        <span class="social-arrow">
+          →
+        </span>
+
+      </a>
+
+      <div class="social-card social-card-disabled">
+
+        <div class="social-icon">
+          TG
+        </div>
+
+        <div>
+
+          <strong>
+            Telegram
+          </strong>
+
+          <span>
+            Rasmiy kanal keyinroq qo‘shiladi
+          </span>
+
+        </div>
+
+        <span class="social-arrow">
+          —
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section">
+
+  <div class="container communication-notice">
+
+    <div class="communication-icon">
+      ✓
+    </div>
+
+    <div>
+
+      <h2>
+        Rasmiy aloqa haqida eslatma
+      </h2>
+
+      <p>
+        Prime School nomidan yuboriladigan rasmiy email xabarlari
+        <strong>@primeschooledu.uz</strong>
+        bilan tugaydigan manzillardan yuboriladi.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+```
+
+  </main>
+
+  <footer class="site-footer">
+
+```
+<div class="container footer-grid">
+
+  <div class="footer-brand">
+
+    <img
+      src="../../assets/images/prime-school-logo.jpg"
+      alt="Prime School logosi"
+    >
+
+    <div>
+
+      <strong>
+        Prime School
+      </strong>
+
+      <p>
+        Yuksalish shu yerdan boshlanadi
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="footer-links">
+
+    <a href="../index.html">
+      Bosh sahifa
+    </a>
+
+    <a href="about.html">
+      Biz haqimizda
+    </a>
+
+    <a href="courses.html">
+      Kurslar
+    </a>
+
+    <a href="staff.html">
+      Xodimlar
+    </a>
+
+    <a href="testing-facilities.html">
+      Test xonalari
+    </a>
+
+    <a href="contact.html">
+      Bog‘lanish
+    </a>
+
+  </div>
+
+  <div class="footer-location">
+
+    <strong>
+      Aloqa
+    </strong>
+
+    <p>
+      <a href="mailto:info@primeschooledu.uz">
+        info@primeschooledu.uz
+      </a>
+    </p>
+
+    <p>
+      <a href="tel:+998959586887">
+        +998 95 958 68 87
+      </a>
+    </p>
+
+    <p>
+      <a
+        href="https://www.instagram.com/primeschool_/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Instagram: @primeschool_
+      </a>
+    </p>
+
+    <p>
+      Ohangaron, Toshkent viloyati
+    </p>
+
+  </div>
+
+</div>
+
+<div class="container footer-bottom">
+
+  <p>
+    © <span id="currentYear"></span> Prime School.
+    Barcha huquqlar himoyalangan.
+  </p>
+
+  <p>
+    Rasmiy muassasa veb-sayti
+  </p>
+
+</div>
+```
+
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="../../js/supabase-config.js"></script>
+
+  <script src="../../js/script.js"></script>
+
+  <script>
+    document.addEventListener(
+      "DOMContentLoaded",
+      function () {
+        const applicationForm =
+          document.getElementById(
+            "courseApplicationForm"
+          );
+
+        const applicationMessage =
+          document.getElementById(
+            "courseApplicationMessage"
+          );
+
+        const submitButton =
+          document.getElementById(
+            "courseApplicationSubmitButton"
+          );
+
+        const courseSelect =
+          document.getElementById(
+            "applicationCourse"
+          );
+
+        function showMessage(message, type) {
+          if (!applicationMessage) {
+            return;
+          }
+
+          applicationMessage.textContent =
+            message;
+
+          applicationMessage.className =
+            "course-application-message " +
+            (type || "error");
+        }
+
+        function clearMessage() {
+          if (!applicationMessage) {
+            return;
+          }
+
+          applicationMessage.textContent =
+            "";
+
+          applicationMessage.className =
+            "course-application-message";
+        }
+
+        function normalizePhone(value) {
+          return String(value || "")
+            .trim()
+            .replace(/\s+/g, " ");
+        }
+
+        function isValidPhone(value) {
+          const cleaned =
+            String(value || "")
+              .replace(/[^\d+]/g, "");
+
+          return cleaned.length >= 9;
+        }
+
+        async function loadCourses() {
+          if (!courseSelect) {
+            return;
+          }
+
+          try {
+            const result =
+              await window.supabaseClient
+                .from("courses")
+                .select(
+                  "name_uz, name_en, sort_order"
+                )
+                .eq(
+                  "is_active",
+                  true
+                )
+                .order(
+                  "sort_order",
+                  {
+                    ascending: true
+                  }
+                );
+
+            if (result.error) {
+              throw result.error;
+            }
+
+            const courses =
+              result.data || [];
+
+            let options =
+              '<option value="">Kursni tanlang</option>';
+
+            courses.forEach(
+              function (course) {
+                const courseName =
+                  course.name_uz ||
+                  course.name_en ||
+                  "Prime School kursi";
+
+                const option =
+                  document.createElement(
+                    "option"
+                  );
+
+                option.value =
+                  courseName;
+
+                option.textContent =
+                  courseName;
+
+                options +=
+                  option.outerHTML;
+              }
+            );
+
+            courseSelect.innerHTML =
+              options;
+          } catch (error) {
+            console.error(
+              "Kurslarni yuklashda xato:",
+              error
+            );
+
+            courseSelect.innerHTML =
+              '<option value="">Kurslar yuklanmadi</option>';
+
+            showMessage(
+              "Kurslar ro‘yxati yuklanmadi. Sahifani yangilang.",
+              "error"
+            );
+          }
+        }
+
+        async function submitApplication(
+          event
+        ) {
+          event.preventDefault();
+          clearMessage();
+
+          const formData =
+            new FormData(
+              applicationForm
+            );
+
+          const fullName =
+            String(
+              formData.get(
+                "full_name"
+              ) || ""
+            ).trim();
+
+          const studentPhone =
+            normalizePhone(
+              formData.get(
+                "student_phone"
+              )
+            );
+
+          const parentPhone =
+            normalizePhone(
+              formData.get(
+                "parent_phone"
+              )
+            );
+
+          const ageValue =
+            String(
+              formData.get(
+                "age"
+              ) || ""
+            ).trim();
+
+          const preferredTime =
+            String(
+              formData.get(
+                "preferred_time"
+              ) || ""
+            ).trim();
+
+          const courseName =
+            String(
+              formData.get(
+                "course_name"
+              ) || ""
+            ).trim();
+
+          const additionalMessage =
+            String(
+              formData.get(
+                "message"
+              ) || ""
+            ).trim();
+
+          const consentAccepted =
+            formData.get(
+              "consent"
+            ) === "on";
+
+          if (!fullName) {
+            showMessage(
+              "To‘liq ism va familiyangizni kiriting.",
+              "error"
+            );
+
+            return;
+          }
+
+          if (
+            !studentPhone ||
+            !isValidPhone(
+              studentPhone
+            )
+          ) {
+            showMessage(
+              "To‘g‘ri telefon raqamini kiriting.",
+              "error"
+            );
+
+            return;
+          }
+
+          if (
+            parentPhone &&
+            !isValidPhone(
+              parentPhone
+            )
+          ) {
+            showMessage(
+              "Ota-ona telefon raqamini to‘g‘ri kiriting.",
+              "error"
+            );
+
+            return;
+          }
+
+          if (!courseName) {
+            showMessage(
+              "Kursni tanlang.",
+              "error"
+            );
+
+            return;
+          }
+
+          if (!consentAccepted) {
+            showMessage(
+              "Ma’lumotlaringiz to‘g‘ri ekanini tasdiqlang.",
+              "error"
+            );
+
+            return;
+          }
+
+          let age = null;
+
+          if (ageValue) {
+            age =
+              Number(ageValue);
+
+            if (
+              !Number.isInteger(age) ||
+              age < 5 ||
+              age > 100
+            ) {
+              showMessage(
+                "Yoshingizni to‘g‘ri kiriting.",
+                "error"
+              );
+
+              return;
+            }
+          }
+
+          submitButton.disabled =
+            true;
+
+          submitButton.textContent =
+            "Yuborilmoqda...";
+
+          try {
+            const applicationData = {
+              full_name: fullName,
+              student_phone:
+                studentPhone,
+              parent_phone:
+                parentPhone || null,
+              age: age,
+              preferred_time:
+                preferredTime || null,
+              course_name:
+                courseName,
+              message:
+                additionalMessage ||
+                null,
+              language: "uz",
+              status: "new"
+            };
+
+            const result =
+              await window.supabaseClient
+                .from("applications")
+                .insert([
+                  applicationData
+                ]);
+
+            if (result.error) {
+              throw result.error;
+            }
+
+            applicationForm.reset();
+
+            showMessage(
+              "Arizangiz muvaffaqiyatli yuborildi. Prime School ma’muriyati tez orada siz bilan bog‘lanadi.",
+              "success"
+            );
+          } catch (error) {
+            console.error(
+              "Arizani yuborishda xato:",
+              error
+            );
+
+            showMessage(
+              "Ariza yuborilmadi. Iltimos, qayta urinib ko‘ring.",
+              "error"
+            );
+          } finally {
+            submitButton.disabled =
+              false;
+
+            submitButton.textContent =
+              "Arizani yuborish";
+          }
+        }
+
+        if (applicationForm) {
+          applicationForm.addEventListener(
+            "submit",
+            submitApplication
+          );
+        }
+
+        loadCourses();
+      }
+    );
+  </script>
+
+</body>
+</html>
+

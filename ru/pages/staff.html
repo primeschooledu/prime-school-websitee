@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+
+>
+
+  <title>Сотрудники | Prime School</title>
+
+<meta
+name="description"
+content="Преподаватели, сотрудники, администрация и официальная контактная информация Prime School."
+
+>
+
+  <link
+    rel="stylesheet"
+    href="../../css/style.css"
+  >
+
+  <style>
+    .staff-directory-message {
+      grid-column: 1 / -1;
+      padding: 28px;
+      border: 1px solid #dce5f2;
+      border-radius: 16px;
+      background: #ffffff;
+      color: #50627d;
+      text-align: center;
+    }
+
+    .staff-directory-message.error {
+      border-color: rgba(198, 40, 40, 0.2);
+      background: rgba(198, 40, 40, 0.06);
+      color: #a51f1f;
+    }
+
+    .staff-photo {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 20px;
+      overflow: hidden;
+      border-radius: 50%;
+      background: #edf3ff;
+      box-shadow: 0 10px 25px rgba(7, 62, 181, 0.12);
+    }
+
+    .staff-photo img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .staff-subjects {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin: 15px 0;
+    }
+
+    .staff-subject-badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 100px;
+      background: rgba(7, 62, 181, 0.08);
+      color: #073eb5;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .staff-card-description {
+      margin-top: 17px;
+      color: #50627d;
+      line-height: 1.7;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <header class="site-header">
+
+```
+<div class="container navbar">
+
+  <a
+    href="../index.html"
+    class="brand"
+  >
+
+    <img
+      src="../../assets/images/prime-school-logo.jpg"
+      alt="Логотип Prime School"
+      class="brand-logo"
+    >
+
+    <div class="brand-text">
+
+      <strong>
+        Prime School
+      </strong>
+
+      <span>
+        Ахангаран, Узбекистан
+      </span>
+
+    </div>
+
+  </a>
+
+  <button
+    class="menu-button"
+    id="menuButton"
+    type="button"
+    aria-label="Открыть меню навигации"
+    aria-expanded="false"
+    aria-controls="mainNavigation"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav
+    class="main-navigation"
+    id="mainNavigation"
+  >
+
+    <a href="../index.html">
+      Главная
+    </a>
+
+    <a href="about.html">
+      О нас
+    </a>
+
+    <a href="courses.html">
+      Курсы
+    </a>
+
+    <a
+      href="staff.html"
+      class="active"
+    >
+      Сотрудники
+    </a>
+
+    <a href="testing-facilities.html">
+      Тестовый центр
+    </a>
+
+    <a href="contact.html">
+      Контакты
+    </a>
+
+  </nav>
+
+  <div class="language-switcher">
+
+    <a
+      href="../../pages/staff.html"
+      class="language-link"
+      aria-label="English"
+    >
+      EN
+    </a>
+
+    <a
+      href="../../uz/pages/staff.html"
+      class="language-link"
+      aria-label="O‘zbekcha"
+    >
+      UZ
+    </a>
+
+    <a
+      href="staff.html"
+      class="language-link active"
+      aria-label="Русский"
+    >
+      RU
+    </a>
+
+  </div>
+
+</div>
+```
+
+  </header>
+
+  <main>
+
+```
+<section class="page-hero">
+
+  <div class="container page-hero-content">
+
+    <p class="page-label">
+      Официальный список сотрудников
+    </p>
+
+    <h1>
+      Сотрудники Prime School
+    </h1>
+
+    <p>
+      Познакомьтесь с преподавателями, администрацией и сотрудниками,
+      ответственными за учебный процесс, официальную коммуникацию,
+      обслуживание учащихся и управление школой.
+    </p>
+
+  </div>
+
+</section>
+
+<section class="section">
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <div>
+
+        <p class="section-label">
+          Наша команда
+        </p>
+
+        <h2>
+          Официальные сотрудники Prime School
+        </h2>
+
+      </div>
+
+      <p class="section-introduction">
+        Информация о сотрудниках на этой странице поддерживается
+        администрацией Prime School. Официальные адреса электронной
+        почты учреждения заканчиваются на
+        <strong>@primeschooledu.uz</strong>.
+      </p>
+
+    </div>
+
+    <div
+      class="staff-grid"
+      id="publicStaffGrid"
+      aria-live="polite"
+    >
+
+      <div class="staff-directory-message">
+        Сотрудники Prime School загружаются...
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section values-section">
+
+  <div class="container communication-notice">
+
+    <div class="communication-icon">
+      ✓
+    </div>
+
+    <div>
+
+      <h2>
+        Проверка сотрудников
+      </h2>
+
+      <p>
+        Официальные сообщения от имени Prime School отправляются
+        только с адресов электронной почты учреждения, заканчивающихся
+        на <strong>@primeschooledu.uz</strong>. Эта страница
+        поддерживается для официальной проверки.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section contact-section">
+
+  <div class="container contact-card">
+
+    <div>
+
+      <p class="section-label">
+        Официальные обращения
+      </p>
+
+      <h2>
+        Свяжитесь с администрацией Prime School
+      </h2>
+
+      <p>
+        По вопросам учреждения, сотрудников, курсов, регистрации
+        или условий тестирования используйте наши официальные
+        каналы связи.
+      </p>
+
+    </div>
+
+    <a
+      href="contact.html"
+      class="button button-blue"
+    >
+      Контактная информация
+    </a>
+
+  </div>
+
+</section>
+```
+
+  </main>
+
+  <footer class="site-footer">
+
+```
+<div class="container footer-grid">
+
+  <div class="footer-brand">
+
+    <img
+      src="../../assets/images/prime-school-logo.jpg"
+      alt="Логотип Prime School"
+    >
+
+    <div>
+
+      <strong>
+        Prime School
+      </strong>
+
+      <p>
+        Развитие начинается здесь
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="footer-links">
+
+    <a href="../index.html">
+      Главная
+    </a>
+
+    <a href="about.html">
+      О нас
+    </a>
+
+    <a href="courses.html">
+      Курсы
+    </a>
+
+    <a href="staff.html">
+      Сотрудники
+    </a>
+
+    <a href="testing-facilities.html">
+      Тестовый центр
+    </a>
+
+    <a href="contact.html">
+      Контакты
+    </a>
+
+  </div>
+
+  <div class="footer-location">
+
+    <strong>
+      Контакты
+    </strong>
+
+    <p>
+      <a href="mailto:info@primeschooledu.uz">
+        info@primeschooledu.uz
+      </a>
+    </p>
+
+    <p>
+      <a href="tel:+998959586887">
+        +998 95 958 68 87
+      </a>
+    </p>
+
+    <p>
+      <a
+        href="https://www.instagram.com/primeschool_/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Instagram: @primeschool_
+      </a>
+    </p>
+
+    <p>
+      Ахангаран, Ташкентская область
+    </p>
+
+  </div>
+
+</div>
+
+<div class="container footer-bottom">
+
+  <p>
+    © <span id="currentYear"></span> Prime School.
+    Все права защищены.
+  </p>
+
+  <p>
+    Официальный сайт учреждения
+  </p>
+
+</div>
+```
+
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="../../js/supabase-config.js"></script>
+
+  <script src="../../js/script.js"></script>
+
+  <script>
+    document.addEventListener(
+      "DOMContentLoaded",
+      function () {
+        const staffGrid =
+          document.getElementById(
+            "publicStaffGrid"
+          );
+
+        function escapeHtml(value) {
+          const temporaryElement =
+            document.createElement("div");
+
+          temporaryElement.textContent =
+            String(
+              value === null ||
+              value === undefined
+                ? ""
+                : value
+            );
+
+          return temporaryElement.innerHTML;
+        }
+
+        function createInitials(fullName) {
+          const words =
+            String(fullName || "")
+              .trim()
+              .split(/\s+/)
+              .filter(Boolean);
+
+          if (words.length === 0) {
+            return "PS";
+          }
+
+          if (words.length === 1) {
+            return words[0]
+              .substring(0, 2)
+              .toUpperCase();
+          }
+
+          return (
+            words[0].charAt(0) +
+            words[
+              words.length - 1
+            ].charAt(0)
+          ).toUpperCase();
+        }
+
+        function normalizePhone(phone) {
+          return String(phone || "")
+            .replace(/[^\d+]/g, "");
+        }
+
+        function renderSubjects(subjects) {
+          if (!subjects) {
+            return "";
+          }
+
+          const subjectList =
+            String(subjects)
+              .split(",")
+              .map(function (subject) {
+                return subject.trim();
+              })
+              .filter(Boolean);
+
+          if (subjectList.length === 0) {
+            return "";
+          }
+
+          let badges = "";
+
+          subjectList.forEach(
+            function (subject) {
+              badges +=
+                '<span class="staff-subject-badge">' +
+                escapeHtml(subject) +
+                "</span>";
+            }
+          );
+
+          return (
+            '<div class="staff-subjects">' +
+            badges +
+            "</div>"
+          );
+        }
+
+        function renderContacts(member) {
+          let items = "";
+
+          if (member.email) {
+            const safeEmail =
+              escapeHtml(member.email);
+
+            items +=
+              '<div class="staff-contact-item">' +
+              "<span>Email</span>" +
+              '<a href="mailto:' +
+              safeEmail +
+              '">' +
+              safeEmail +
+              "</a>" +
+              "</div>";
+          }
+
+          if (member.phone) {
+            const safePhone =
+              escapeHtml(member.phone);
+
+            const phoneLink =
+              escapeHtml(
+                normalizePhone(
+                  member.phone
+                )
+              );
+
+            items +=
+              '<div class="staff-contact-item">' +
+              "<span>Телефон</span>" +
+              '<a href="tel:' +
+              phoneLink +
+              '">' +
+              safePhone +
+              "</a>" +
+              "</div>";
+          }
+
+          items +=
+            '<div class="staff-contact-item">' +
+            "<span>Учреждение</span>" +
+            "<strong>Prime School</strong>" +
+            "</div>";
+
+          return (
+            '<div class="staff-contact-list">' +
+            items +
+            "</div>"
+          );
+        }
+
+        function createStaffCard(member) {
+          const fullName =
+            escapeHtml(
+              member.full_name ||
+              "Сотрудник Prime School"
+            );
+
+          const position =
+            escapeHtml(
+              member.position_ru ||
+              member.position_en ||
+              member.title_ru ||
+              member.title_en ||
+              "Сотрудник"
+            );
+
+          const biography =
+            escapeHtml(
+              member.bio_ru ||
+              member.bio_en ||
+              ""
+            );
+
+          let visual = "";
+
+          if (member.image_url) {
+            visual =
+              '<div class="staff-photo">' +
+              '<img src="' +
+              escapeHtml(
+                member.image_url
+              ) +
+              '" alt="' +
+              fullName +
+              '">' +
+              "</div>";
+          } else {
+            visual =
+              '<div class="staff-avatar">' +
+              escapeHtml(
+                createInitials(
+                  member.full_name
+                )
+              ) +
+              "</div>";
+          }
+
+          return (
+            '<article class="staff-card">' +
+
+            visual +
+
+            "<h3>" +
+            fullName +
+            "</h3>" +
+
+            '<p class="staff-role">' +
+            position +
+            "</p>" +
+
+            renderSubjects(
+              member.subjects
+            ) +
+
+            renderContacts(member) +
+
+            (
+              biography
+                ? '<p class="staff-card-description">' +
+                  biography +
+                  "</p>"
+                : ""
+            ) +
+
+            "</article>"
+          );
+        }
+
+        function createAdministrationCard() {
+          return (
+            '<article class="staff-card">' +
+
+            '<div class="staff-avatar">' +
+            "PS" +
+            "</div>" +
+
+            "<h3>" +
+            "Администрация Prime School" +
+            "</h3>" +
+
+            '<p class="staff-role">' +
+            "Общий официальный контакт" +
+            "</p>" +
+
+            '<div class="staff-contact-list">' +
+
+            '<div class="staff-contact-item">' +
+            "<span>Email</span>" +
+            '<a href="mailto:info@primeschooledu.uz">' +
+            "info@primeschooledu.uz" +
+            "</a>" +
+            "</div>" +
+
+            '<div class="staff-contact-item">' +
+            "<span>Телефон</span>" +
+            '<a href="tel:+998959586887">' +
+            "+998 95 958 68 87" +
+            "</a>" +
+            "</div>" +
+
+            '<div class="staff-contact-item">' +
+            "<span>Instagram</span>" +
+            '<a href="https://www.instagram.com/primeschool_/" target="_blank" rel="noopener noreferrer">' +
+            "@primeschool_" +
+            "</a>" +
+            "</div>" +
+
+            "</div>" +
+
+            '<p class="staff-card-description">' +
+            "Обрабатывает общие вопросы, подтверждение учреждения, информацию о курсах, регистрацию и общение с учащимися и родителями." +
+            "</p>" +
+
+            "</article>"
+          );
+        }
+
+        async function loadStaff() {
+          if (!staffGrid) {
+            return;
+          }
+
+          try {
+            if (
+              !window.supabaseClient
+            ) {
+              throw new Error(
+                "Подключение к Supabase не загрузилось."
+              );
+            }
+
+            const result =
+              await window.supabaseClient
+                .from("staff")
+                .select("*")
+                .eq(
+                  "is_active",
+                  true
+                )
+                .order(
+                  "sort_order",
+                  {
+                    ascending: true
+                  }
+                );
+
+            if (result.error) {
+              throw result.error;
+            }
+
+            const members =
+              result.data || [];
+
+            let cards = "";
+
+            members.forEach(
+              function (member) {
+                cards +=
+                  createStaffCard(
+                    member
+                  );
+              }
+            );
+
+            cards +=
+              createAdministrationCard();
+
+            staffGrid.innerHTML =
+              cards;
+          } catch (error) {
+            console.error(
+              "Ошибка загрузки сотрудников:",
+              error
+            );
+
+            staffGrid.innerHTML =
+              '<div class="staff-directory-message error">' +
+              "Не удалось загрузить информацию о сотрудниках. Ошибка: " +
+              escapeHtml(
+                error &&
+                error.message
+                  ? error.message
+                  : "Неизвестная ошибка"
+              ) +
+              "</div>";
+          }
+        }
+
+        loadStaff();
+      }
+    );
+  </script>
+
+</body>
+</html>

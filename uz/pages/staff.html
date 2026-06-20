@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+
+>
+
+  <title>Xodimlar | Prime School</title>
+
+<meta
+name="description"
+content="Prime School o‘qituvchilari, ma’muriyati va rasmiy aloqa ma’lumotlari."
+
+>
+
+  <link
+    rel="stylesheet"
+    href="../../css/style.css"
+  >
+
+  <style>
+    .staff-directory-message {
+      grid-column: 1 / -1;
+      padding: 28px;
+      border: 1px solid #dce5f2;
+      border-radius: 16px;
+      background: #ffffff;
+      color: #50627d;
+      text-align: center;
+    }
+
+    .staff-directory-message.error {
+      border-color: rgba(198, 40, 40, 0.2);
+      background: rgba(198, 40, 40, 0.06);
+      color: #a51f1f;
+    }
+
+    .staff-photo {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 20px;
+      overflow: hidden;
+      border-radius: 50%;
+      background: #edf3ff;
+      box-shadow:
+        0 10px 25px rgba(7, 62, 181, 0.12);
+    }
+
+    .staff-photo img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .staff-subjects {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin: 15px 0;
+    }
+
+    .staff-subject-badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 100px;
+      background: rgba(7, 62, 181, 0.08);
+      color: #073eb5;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .staff-card-description {
+      margin-top: 17px;
+      color: #50627d;
+      line-height: 1.7;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <header class="site-header">
+
+```
+<div class="container navbar">
+
+  <a
+    href="../index.html"
+    class="brand"
+  >
+
+    <img
+      src="../../assets/images/prime-school-logo.jpg"
+      alt="Prime School logosi"
+      class="brand-logo"
+    >
+
+    <div class="brand-text">
+
+      <strong>
+        Prime School
+      </strong>
+
+      <span>
+        Ohangaron, O‘zbekiston
+      </span>
+
+    </div>
+
+  </a>
+
+  <button
+    class="menu-button"
+    id="menuButton"
+    type="button"
+    aria-label="Navigatsiya menyusini ochish"
+    aria-expanded="false"
+    aria-controls="mainNavigation"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav
+    class="main-navigation"
+    id="mainNavigation"
+  >
+
+    <a href="../index.html">
+      Bosh sahifa
+    </a>
+
+    <a href="about.html">
+      Biz haqimizda
+    </a>
+
+    <a href="courses.html">
+      Kurslar
+    </a>
+
+    <a
+      href="staff.html"
+      class="active"
+    >
+      Xodimlar
+    </a>
+
+    <a href="testing-facilities.html">
+      Test xonalari
+    </a>
+
+    <a href="contact.html">
+      Bog‘lanish
+    </a>
+
+  </nav>
+
+  <div class="language-switcher">
+
+    <a
+      href="../../pages/staff.html"
+      class="language-link"
+      aria-label="English"
+    >
+      EN
+    </a>
+
+    <a
+      href="staff.html"
+      class="language-link active"
+      aria-label="O‘zbekcha"
+    >
+      UZ
+    </a>
+
+    <a
+      href="../../ru/pages/staff.html"
+      class="language-link"
+      aria-label="Русский"
+    >
+      RU
+    </a>
+
+  </div>
+
+</div>
+```
+
+  </header>
+
+  <main>
+
+```
+<section class="page-hero">
+
+  <div class="container page-hero-content">
+
+    <p class="page-label">
+      Rasmiy xodimlar ro‘yxati
+    </p>
+
+    <h1>
+      Prime School xodimlari
+    </h1>
+
+    <p>
+      Prime School o‘qituvchilari, ma’muriyati, rasmiy aloqa,
+      o‘quv jarayonlari va o‘quvchilarga xizmat ko‘rsatish uchun
+      mas’ul xodimlar bilan tanishing.
+    </p>
+
+  </div>
+
+</section>
+
+<section class="section">
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <div>
+
+        <p class="section-label">
+          Bizning jamoa
+        </p>
+
+        <h2>
+          Prime School rasmiy xodimlari
+        </h2>
+
+      </div>
+
+      <p class="section-introduction">
+        Ushbu sahifadagi xodimlar ma’lumotlari Prime School
+        ma’muriyati tomonidan boshqariladi. Rasmiy muassasa email
+        manzillari
+        <strong>@primeschooledu.uz</strong>
+        domeni bilan tugaydi.
+      </p>
+
+    </div>
+
+    <div
+      class="staff-grid"
+      id="publicStaffGrid"
+      aria-live="polite"
+    >
+
+      <div class="staff-directory-message">
+        Prime School xodimlari yuklanmoqda...
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section values-section">
+
+  <div class="container communication-notice">
+
+    <div class="communication-icon">
+      ✓
+    </div>
+
+    <div>
+
+      <h2>
+        Xodimlarni tasdiqlash
+      </h2>
+
+      <p>
+        Prime School nomidan yuboriladigan rasmiy xabarlar faqat
+        <strong>@primeschooledu.uz</strong>
+        bilan tugaydigan muassasa email manzillari orqali yuboriladi.
+        Ushbu sahifa rasmiy tekshiruv uchun yuritiladi.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section contact-section">
+
+  <div class="container contact-card">
+
+    <div>
+
+      <p class="section-label">
+        Rasmiy murojaatlar
+      </p>
+
+      <h2>
+        Prime School ma’muriyati bilan bog‘laning
+      </h2>
+
+      <p>
+        Muassasa, xodimlar, kurslar, ro‘yxatdan o‘tish yoki test
+        sharoitlari bo‘yicha savollar uchun rasmiy aloqa
+        vositalarimizdan foydalaning.
+      </p>
+
+    </div>
+
+    <a
+      href="contact.html"
+      class="button button-blue"
+    >
+      Aloqa ma’lumotlari
+    </a>
+
+  </div>
+
+</section>
+```
+
+  </main>
+
+  <footer class="site-footer">
+
+```
+<div class="container footer-grid">
+
+  <div class="footer-brand">
+
+    <img
+      src="../../assets/images/prime-school-logo.jpg"
+      alt="Prime School logosi"
+    >
+
+    <div>
+
+      <strong>
+        Prime School
+      </strong>
+
+      <p>
+        Yuksalish shu yerdan boshlanadi
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="footer-links">
+
+    <a href="../index.html">
+      Bosh sahifa
+    </a>
+
+    <a href="about.html">
+      Biz haqimizda
+    </a>
+
+    <a href="courses.html">
+      Kurslar
+    </a>
+
+    <a href="staff.html">
+      Xodimlar
+    </a>
+
+    <a href="testing-facilities.html">
+      Test xonalari
+    </a>
+
+    <a href="contact.html">
+      Bog‘lanish
+    </a>
+
+  </div>
+
+  <div class="footer-location">
+
+    <strong>
+      Aloqa
+    </strong>
+
+    <p>
+      <a href="mailto:info@primeschooledu.uz">
+        info@primeschooledu.uz
+      </a>
+    </p>
+
+    <p>
+      <a href="tel:+998959586887">
+        +998 95 958 68 87
+      </a>
+    </p>
+
+    <p>
+      <a
+        href="https://www.instagram.com/primeschool_/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Instagram: @primeschool_
+      </a>
+    </p>
+
+    <p>
+      Ohangaron, Toshkent viloyati
+    </p>
+
+  </div>
+
+</div>
+
+<div class="container footer-bottom">
+
+  <p>
+    © <span id="currentYear"></span> Prime School.
+    Barcha huquqlar himoyalangan.
+  </p>
+
+  <p>
+    Rasmiy muassasa veb-sayti
+  </p>
+
+</div>
+```
+
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="../../js/supabase-config.js"></script>
+
+  <script src="../../js/script.js"></script>
+
+  <script>
+    document.addEventListener(
+      "DOMContentLoaded",
+      function () {
+        const staffGrid =
+          document.getElementById(
+            "publicStaffGrid"
+          );
+
+        function escapeHtml(value) {
+          const temporaryElement =
+            document.createElement("div");
+
+          temporaryElement.textContent =
+            String(
+              value === null ||
+              value === undefined
+                ? ""
+                : value
+            );
+
+          return temporaryElement.innerHTML;
+        }
+
+        function createInitials(fullName) {
+          const words =
+            String(fullName || "")
+              .trim()
+              .split(/\s+/)
+              .filter(Boolean);
+
+          if (words.length === 0) {
+            return "PS";
+          }
+
+          if (words.length === 1) {
+            return words[0]
+              .substring(0, 2)
+              .toUpperCase();
+          }
+
+          return (
+            words[0].charAt(0) +
+            words[
+              words.length - 1
+            ].charAt(0)
+          ).toUpperCase();
+        }
+
+        function normalizePhone(phone) {
+          return String(phone || "")
+            .replace(/[^\d+]/g, "");
+        }
+
+        function renderSubjects(subjects) {
+          if (!subjects) {
+            return "";
+          }
+
+          const subjectList =
+            String(subjects)
+              .split(",")
+              .map(function (subject) {
+                return subject.trim();
+              })
+              .filter(Boolean);
+
+          if (subjectList.length === 0) {
+            return "";
+          }
+
+          let badges = "";
+
+          subjectList.forEach(
+            function (subject) {
+              badges +=
+                '<span class="staff-subject-badge">' +
+                escapeHtml(subject) +
+                "</span>";
+            }
+          );
+
+          return (
+            '<div class="staff-subjects">' +
+            badges +
+            "</div>"
+          );
+        }
+
+        function renderContacts(member) {
+          let items = "";
+
+          if (member.email) {
+            const safeEmail =
+              escapeHtml(member.email);
+
+            items +=
+              '<div class="staff-contact-item">' +
+              "<span>Email</span>" +
+              '<a href="mailto:' +
+              safeEmail +
+              '">' +
+              safeEmail +
+              "</a>" +
+              "</div>";
+          }
+
+          if (member.phone) {
+            const safePhone =
+              escapeHtml(member.phone);
+
+            const phoneLink =
+              escapeHtml(
+                normalizePhone(
+                  member.phone
+                )
+              );
+
+            items +=
+              '<div class="staff-contact-item">' +
+              "<span>Telefon</span>" +
+              '<a href="tel:' +
+              phoneLink +
+              '">' +
+              safePhone +
+              "</a>" +
+              "</div>";
+          }
+
+          items +=
+            '<div class="staff-contact-item">' +
+            "<span>Muassasa</span>" +
+            "<strong>Prime School</strong>" +
+            "</div>";
+
+          return (
+            '<div class="staff-contact-list">' +
+            items +
+            "</div>"
+          );
+        }
+
+        function createStaffCard(member) {
+          const fullName =
+            escapeHtml(
+              member.full_name ||
+              "Prime School xodimi"
+            );
+
+          const position =
+            escapeHtml(
+              member.position_uz ||
+              member.position_en ||
+              member.title_uz ||
+              member.title_en ||
+              "Xodim"
+            );
+
+          const biography =
+            escapeHtml(
+              member.bio_uz ||
+              member.bio_en ||
+              ""
+            );
+
+          let visual = "";
+
+          if (member.image_url) {
+            visual =
+              '<div class="staff-photo">' +
+              '<img src="' +
+              escapeHtml(
+                member.image_url
+              ) +
+              '" alt="' +
+              fullName +
+              '">' +
+              "</div>";
+          } else {
+            visual =
+              '<div class="staff-avatar">' +
+              escapeHtml(
+                createInitials(
+                  member.full_name
+                )
+              ) +
+              "</div>";
+          }
+
+          return (
+            '<article class="staff-card">' +
+
+            visual +
+
+            "<h3>" +
+            fullName +
+            "</h3>" +
+
+            '<p class="staff-role">' +
+            position +
+            "</p>" +
+
+            renderSubjects(
+              member.subjects
+            ) +
+
+            renderContacts(member) +
+
+            (
+              biography
+                ? '<p class="staff-card-description">' +
+                  biography +
+                  "</p>"
+                : ""
+            ) +
+
+            "</article>"
+          );
+        }
+
+        function createAdministrationCard() {
+          return (
+            '<article class="staff-card">' +
+
+            '<div class="staff-avatar">' +
+            "PS" +
+            "</div>" +
+
+            "<h3>" +
+            "Prime School ma’muriyati" +
+            "</h3>" +
+
+            '<p class="staff-role">' +
+            "Umumiy rasmiy aloqa" +
+            "</p>" +
+
+            '<div class="staff-contact-list">' +
+
+            '<div class="staff-contact-item">' +
+            "<span>Email</span>" +
+            '<a href="mailto:info@primeschooledu.uz">' +
+            "info@primeschooledu.uz" +
+            "</a>" +
+            "</div>" +
+
+            '<div class="staff-contact-item">' +
+            "<span>Telefon</span>" +
+            '<a href="tel:+998959586887">' +
+            "+998 95 958 68 87" +
+            "</a>" +
+            "</div>" +
+
+            '<div class="staff-contact-item">' +
+            "<span>Instagram</span>" +
+            '<a href="https://www.instagram.com/primeschool_/" target="_blank" rel="noopener noreferrer">' +
+            "@primeschool_" +
+            "</a>" +
+            "</div>" +
+
+            "</div>" +
+
+            '<p class="staff-card-description">' +
+            "Umumiy savollar, muassasani tasdiqlash, kurslar, ro‘yxatdan o‘tish hamda o‘quvchilar va ota-onalar bilan aloqa masalalarini boshqaradi." +
+            "</p>" +
+
+            "</article>"
+          );
+        }
+
+        async function loadStaff() {
+          if (!staffGrid) {
+            return;
+          }
+
+          try {
+            if (
+              !window.supabaseClient
+            ) {
+              throw new Error(
+                "Supabase ulanishi yuklanmadi."
+              );
+            }
+
+            const result =
+              await window.supabaseClient
+                .from("staff")
+                .select("*")
+                .eq(
+                  "is_active",
+                  true
+                )
+                .order(
+                  "sort_order",
+                  {
+                    ascending: true
+                  }
+                );
+
+            if (result.error) {
+              throw result.error;
+            }
+
+            const members =
+              result.data || [];
+
+            let cards = "";
+
+            members.forEach(
+              function (member) {
+                cards +=
+                  createStaffCard(
+                    member
+                  );
+              }
+            );
+
+            cards +=
+              createAdministrationCard();
+
+            staffGrid.innerHTML =
+              cards;
+          } catch (error) {
+            console.error(
+              "Xodimlarni yuklashda xato:",
+              error
+            );
+
+            staffGrid.innerHTML =
+              '<div class="staff-directory-message error">' +
+              "Xodimlar ma’lumotlari yuklanmadi. Xato: " +
+              escapeHtml(
+                error &&
+                error.message
+                  ? error.message
+                  : "Noma’lum xato"
+              ) +
+              "</div>";
+          }
+        }
+
+        loadStaff();
+      }
+    );
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+
+>
+
+  <title>Courses | Prime School</title>
+
+<meta
+name="description"
+content="Explore academic, language, technology, IELTS, SAT, CEFR, and college preparation courses at Prime School in Ohangaron."
+
+>
+
+  <link
+    rel="stylesheet"
+    href="../css/style.css"
+  >
+
+  <style>
+    .courses-status {
+      grid-column: 1 / -1;
+      padding: 32px 20px;
+      border: 1px solid #dce5f2;
+      border-radius: 16px;
+      background: #ffffff;
+      color: #53627a;
+      text-align: center;
+    }
+
+    .courses-status.error {
+      border-color: rgba(198, 40, 40, 0.25);
+      background: rgba(198, 40, 40, 0.06);
+      color: #a51f1f;
+    }
+
+    .course-image-placeholder {
+      width: 100%;
+      min-height: 220px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(
+        135deg,
+        #073eb5,
+        #1d5ee1
+      );
+      color: #ffffff;
+      font-size: 34px;
+      font-weight: 900;
+    }
+
+    .course-card-content p {
+      white-space: pre-line;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <header class="site-header">
+
+```
+<div class="container navbar">
+
+  <a
+    href="../index.html"
+    class="brand"
+  >
+
+    <img
+      src="../assets/images/prime-school-logo.jpg"
+      alt="Prime School logo"
+      class="brand-logo"
+    >
+
+    <div class="brand-text">
+
+      <strong>
+        Prime School
+      </strong>
+
+      <span>
+        Ohangaron, Uzbekistan
+      </span>
+
+    </div>
+
+  </a>
+
+  <button
+    class="menu-button"
+    id="menuButton"
+    type="button"
+    aria-label="Open navigation menu"
+    aria-expanded="false"
+    aria-controls="mainNavigation"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav
+    class="main-navigation"
+    id="mainNavigation"
+  >
+
+    <a href="../index.html">
+      Home
+    </a>
+
+    <a href="about.html">
+      About
+    </a>
+
+    <a
+      href="courses.html"
+      class="active"
+    >
+      Courses
+    </a>
+
+    <a href="staff.html">
+      Staff Directory
+    </a>
+
+    <a href="testing-facilities.html">
+      Testing Facilities
+    </a>
+
+    <a href="contact.html">
+      Contact
+    </a>
+
+  </nav>
+
+</div>
+```
+
+  </header>
+
+  <main>
+
+```
+<section class="page-hero">
+
+  <div class="container page-hero-content">
+
+    <p class="page-label">
+      Academic and language programs
+    </p>
+
+    <h1>
+      Courses at Prime School
+    </h1>
+
+    <p>
+      Explore our academic subjects, foreign language programs,
+      technology education, international examination preparation,
+      and college preparation services.
+    </p>
+
+  </div>
+
+</section>
+
+<section class="section">
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <div>
+
+        <p class="section-label">
+          Our programs
+        </p>
+
+        <h2>
+          Courses designed for academic growth
+        </h2>
+
+      </div>
+
+      <p class="section-introduction">
+        Prime School provides structured programs for school
+        students, language learners, examination candidates, and
+        students preparing for international university admission.
+      </p>
+
+    </div>
+
+    <div
+      class="course-filter-buttons"
+      id="courseFilterButtons"
+    >
+
+      <button
+        type="button"
+        class="course-filter-button active"
+        data-filter="all"
+      >
+        All Courses
+      </button>
+
+      <button
+        type="button"
+        class="course-filter-button"
+        data-filter="academic"
+      >
+        Academic
+      </button>
+
+      <button
+        type="button"
+        class="course-filter-button"
+        data-filter="language"
+      >
+        Languages
+      </button>
+
+      <button
+        type="button"
+        class="course-filter-button"
+        data-filter="technology"
+      >
+        Technology
+      </button>
+
+      <button
+        type="button"
+        class="course-filter-button"
+        data-filter="exams"
+      >
+        Test Preparation
+      </button>
+
+    </div>
+
+    <div
+      class="courses-grid"
+      id="publicCoursesGrid"
+      aria-live="polite"
+    >
+
+      <div class="courses-status">
+        Loading Prime School courses...
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section contact-section">
+
+  <div class="container contact-card">
+
+    <div>
+
+      <p class="section-label">
+        Course registration
+      </p>
+
+      <h2>
+        Find the right course for your goals
+      </h2>
+
+      <p>
+        Contact Prime School to learn about schedules, tuition fees,
+        age groups, placement assessments, available levels, and
+        registration.
+      </p>
+
+    </div>
+
+    <a
+      href="contact.html"
+      class="button button-blue"
+    >
+      Contact Prime School
+    </a>
+
+  </div>
+
+</section>
+```
+
+  </main>
+
+  <footer class="site-footer">
+
+```
+<div class="container footer-grid">
+
+  <div class="footer-brand">
+
+    <img
+      src="../assets/images/prime-school-logo.jpg"
+      alt="Prime School logo"
+    >
+
+    <div>
+
+      <strong>
+        Prime School
+      </strong>
+
+      <p>
+        Yuksalish shu yerdan boshlanadi
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="footer-links">
+
+    <a href="../index.html">
+      Home
+    </a>
+
+    <a href="about.html">
+      About
+    </a>
+
+    <a href="courses.html">
+      Courses
+    </a>
+
+    <a href="staff.html">
+      Staff
+    </a>
+
+    <a href="testing-facilities.html">
+      Testing Facilities
+    </a>
+
+    <a href="contact.html">
+      Contact
+    </a>
+
+  </div>
+
+  <div class="footer-location">
+
+    <strong>
+      Contact
+    </strong>
+
+    <p>
+      <a href="mailto:info@primeschooledu.uz">
+        info@primeschooledu.uz
+      </a>
+    </p>
+
+    <p>
+      <a href="tel:+998959586887">
+        +998 95 958 68 87
+      </a>
+    </p>
+
+    <p>
+      <a
+        href="https://www.instagram.com/primeschool_/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Instagram: @primeschool_
+      </a>
+    </p>
+
+    <p>
+      Ohangaron, Tashkent Region
+    </p>
+
+  </div>
+
+</div>
+
+<div class="container footer-bottom">
+
+  <p>
+    © <span id="currentYear"></span> Prime School.
+    All rights reserved.
+  </p>
+
+  <p>
+    Official institutional website
+  </p>
+
+</div>
+```
+
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="../js/supabase-config.js"></script>
+
+  <script src="../js/script.js"></script>
+
+  <script src="../js/public-courses.js"></script>
+
+</body>
+</html>
+

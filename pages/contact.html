@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+
+>
+
+  <title>Contact and Apply | Prime School</title>
+
+<meta
+name="description"
+content="Contact Prime School and submit an application for English, IELTS, SAT, mathematics, IT, languages, and other courses."
+
+>
+
+  <link
+    rel="stylesheet"
+    href="../css/style.css"
+  >
+
+  <style>
+    .application-section {
+      background: #f4f7fc;
+    }
+
+    .application-layout {
+      display: grid;
+      grid-template-columns:
+        minmax(0, 0.8fr)
+        minmax(0, 1.2fr);
+      gap: 35px;
+      align-items: start;
+    }
+
+    .application-information {
+      padding: 32px;
+      border-radius: 22px;
+      background:
+        linear-gradient(
+          145deg,
+          #062b7c,
+          #0747c8
+        );
+      color: #ffffff;
+    }
+
+    .application-information .section-label {
+      color: #ffd21f;
+    }
+
+    .application-information h2 {
+      margin-bottom: 17px;
+      color: #ffffff;
+      font-size: 35px;
+      line-height: 1.15;
+    }
+
+    .application-information > p {
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.7;
+    }
+
+    .application-benefits {
+      display: grid;
+      gap: 15px;
+      margin-top: 27px;
+    }
+
+    .application-benefit {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .application-benefit-icon {
+      width: 31px;
+      height: 31px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: #ffd21f;
+      color: #052b7a;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .application-benefit strong {
+      display: block;
+      margin-bottom: 3px;
+      color: #ffffff;
+      font-size: 13px;
+    }
+
+    .application-benefit span {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .course-application-card {
+      padding: 32px;
+      border: 1px solid #dce5f2;
+      border-radius: 22px;
+      background: #ffffff;
+      box-shadow:
+        0 18px 45px rgba(7, 62, 181, 0.09);
+    }
+
+    .course-application-card h2 {
+      margin-bottom: 8px;
+      color: #052b7a;
+      font-size: 30px;
+    }
+
+    .course-application-introduction {
+      margin-bottom: 25px;
+      color: #66758d;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .course-application-form {
+      display: grid;
+      gap: 19px;
+    }
+
+    .application-form-grid {
+      display: grid;
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+      gap: 17px;
+    }
+
+    .application-form-group {
+      display: grid;
+      gap: 8px;
+    }
+
+    .application-form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .application-form-group label {
+      color: #102c66;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .application-form-group input,
+    .application-form-group select,
+    .application-form-group textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 14px;
+      border: 1px solid #dce5f2;
+      border-radius: 10px;
+      outline: none;
+      background: #ffffff;
+      color: #14213d;
+      font: inherit;
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .application-form-group textarea {
+      min-height: 120px;
+      padding-top: 13px;
+      padding-bottom: 13px;
+      resize: vertical;
+    }
+
+    .application-form-group input:focus,
+    .application-form-group select:focus,
+    .application-form-group textarea:focus {
+      border-color: #073eb5;
+      box-shadow:
+        0 0 0 4px rgba(7, 62, 181, 0.09);
+    }
+
+    .application-consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: #64748b;
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .application-consent input {
+      width: 17px;
+      height: 17px;
+      margin-top: 1px;
+      flex-shrink: 0;
+      accent-color: #073eb5;
+    }
+
+    .course-application-message {
+      display: none;
+      padding: 13px 15px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .course-application-message:not(:empty) {
+      display: block;
+    }
+
+    .course-application-message.success {
+      border: 1px solid rgba(22, 133, 76, 0.2);
+      background: rgba(22, 133, 76, 0.08);
+      color: #16854c;
+    }
+
+    .course-application-message.error {
+      border: 1px solid rgba(198, 40, 40, 0.2);
+      background: rgba(198, 40, 40, 0.08);
+      color: #c62828;
+    }
+
+    .course-application-submit {
+      min-height: 51px;
+      border: 0;
+      border-radius: 11px;
+      background: #073eb5;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .course-application-submit:hover {
+      transform: translateY(-2px);
+      background: #052b7a;
+      box-shadow:
+        0 12px 25px rgba(7, 62, 181, 0.2);
+    }
+
+    .course-application-submit:disabled {
+      cursor: not-allowed;
+      opacity: 0.65;
+      transform: none;
+    }
+
+    @media (max-width: 900px) {
+      .application-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .application-information,
+      .course-application-card {
+        padding: 23px;
+        border-radius: 17px;
+      }
+
+      .application-form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .application-form-group.full-width {
+        grid-column: auto;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container navbar">
+
+  <a
+    href="../index.html"
+    class="brand"
+  >
+
+    <img
+      src="../assets/images/prime-school-logo.jpg"
+      alt="Prime School logo"
+      class="brand-logo"
+    >
+
+    <div class="brand-text">
+      <strong>Prime School</strong>
+      <span>Ohangaron, Uzbekistan</span>
+    </div>
+
+  </a>
+
+  <button
+    class="menu-button"
+    id="menuButton"
+    type="button"
+    aria-label="Open navigation menu"
+    aria-expanded="false"
+    aria-controls="mainNavigation"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav
+    class="main-navigation"
+    id="mainNavigation"
+  >
+
+    <a href="../index.html">
+      Home
+    </a>
+
+    <a href="about.html">
+      About
+    </a>
+
+    <a href="courses.html">
+      Courses
+    </a>
+
+    <a href="staff.html">
+      Staff Directory
+    </a>
+
+    <a href="testing-facilities.html">
+      Testing Facilities
+    </a>
+
+    <a
+      href="contact.html"
+      class="active"
+    >
+      Contact
+    </a>
+
+  </nav>
+
+  <div class="language-switcher">
+
+    <a
+      href="contact.html"
+      class="language-link active"
+      aria-label="English"
+    >
+      EN
+    </a>
+
+    <a
+      href="../uz/pages/contact.html"
+      class="language-link"
+      aria-label="O‘zbekcha"
+    >
+      UZ
+    </a>
+
+    <a
+      href="../ru/pages/contact.html"
+      class="language-link"
+      aria-label="Русский"
+    >
+      RU
+    </a>
+
+  </div>
+
+</div>
+
+  </header>
+
+  <main>
+
+<section class="page-hero">
+  <div class="container page-hero-content">
+
+    <p class="page-label">
+      Contact and registration
+    </p>
+
+    <h1>
+      Contact Prime School
+    </h1>
+
+    <p>
+      Contact our administration or submit an online application
+      for one of our academic, language, technology, examination,
+      or college preparation programs.
+    </p>
+
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-page-grid">
+
+    <div class="contact-information">
+
+      <p class="section-label">
+        Contact information
+      </p>
+
+      <h2>
+        Reach our administration
+      </h2>
+
+      <p class="contact-introduction">
+        Use the official contact information below for general
+        questions, course information, registration, staff
+        verification, or testing facility inquiries.
+      </p>
+
+      <div class="contact-details">
+
+        <article class="contact-detail-card">
+
+          <div class="contact-detail-icon">
+            @
+          </div>
+
+          <div>
+
+            <span>
+              General email
+            </span>
+
+            <a href="mailto:info@primeschooledu.uz">
+              info@primeschooledu.uz
+            </a>
+
+          </div>
+
+        </article>
+
+        <article class="contact-detail-card">
+
+          <div class="contact-detail-icon">
+            ☎
+          </div>
+
+          <div>
+
+            <span>
+              Telephone
+            </span>
+
+            <a href="tel:+998959586887">
+              +998 95 958 68 87
+            </a>
+
+          </div>
+
+        </article>
+
+        <article class="contact-detail-card">
+
+          <div class="contact-detail-icon">
+            IG
+          </div>
+
+          <div>
+
+            <span>
+              Instagram
+            </span>
+
+            <a
+              href="https://www.instagram.com/primeschool_/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              @primeschool_
+            </a>
+
+          </div>
+
+        </article>
+
+        <article class="contact-detail-card">
+
+          <div class="contact-detail-icon">
+            ⌖
+          </div>
+
+          <div>
+
+            <span>
+              Location
+            </span>
+
+            <strong>
+              Ohangaron, Tashkent Region, Uzbekistan
+            </strong>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </div>
+
+    <aside class="official-contact-card">
+
+      <div class="official-contact-header">
+
+        <img
+          src="../assets/images/prime-school-logo.jpg"
+          alt="Prime School logo"
+        >
+
+        <div>
+
+          <span>
+            Official institution
+          </span>
+
+          <strong>
+            Prime School
+          </strong>
+
+        </div>
+
+      </div>
+
+      <div class="official-contact-body">
+
+        <div class="official-contact-row">
+          <span>Institution</span>
+          <strong>Prime School</strong>
+        </div>
+
+        <div class="official-contact-row">
+          <span>City</span>
+          <strong>Ohangaron</strong>
+        </div>
+
+        <div class="official-contact-row">
+          <span>Region</span>
+          <strong>Tashkent Region</strong>
+        </div>
+
+        <div class="official-contact-row">
+          <span>Country</span>
+          <strong>Uzbekistan</strong>
+        </div>
+
+        <div class="official-contact-row">
+
+          <span>
+            Email
+          </span>
+
+          <a href="mailto:info@primeschooledu.uz">
+            info@primeschooledu.uz
+          </a>
+
+        </div>
+
+        <div class="official-contact-row">
+
+          <span>
+            Telephone
+          </span>
+
+          <a href="tel:+998959586887">
+            +998 95 958 68 87
+          </a>
+
+        </div>
+
+      </div>
+
+      <a
+        href="mailto:info@primeschooledu.uz"
+        class="button button-yellow contact-email-button"
+      >
+        Send an Email
+      </a>
+
+    </aside>
+
+  </div>
+</section>
+
+<section class="section application-section">
+  <div class="container application-layout">
+
+    <div class="application-information">
+
+      <p class="section-label">
+        Online course registration
+      </p>
+
+      <h2>
+        Apply to study at Prime School
+      </h2>
+
+      <p>
+        Complete the application form and our administration will
+        contact you to discuss the course, schedule, level, tuition,
+        and available groups.
+      </p>
+
+      <div class="application-benefits">
+
+        <div class="application-benefit">
+
+          <span class="application-benefit-icon">
+            1
+          </span>
+
+          <div>
+            <strong>Select your course</strong>
+            <span>
+              Choose from academic subjects, languages, IT,
+              examination preparation, and college preparation.
+            </span>
+          </div>
+
+        </div>
+
+        <div class="application-benefit">
+
+          <span class="application-benefit-icon">
+            2
+          </span>
+
+          <div>
+            <strong>Submit your information</strong>
+            <span>
+              Provide the contact information needed for our
+              administration to reach you.
+            </span>
+          </div>
+
+        </div>
+
+        <div class="application-benefit">
+
+          <span class="application-benefit-icon">
+            3
+          </span>
+
+          <div>
+            <strong>Receive a call</strong>
+            <span>
+              A Prime School administrator will contact you
+              about the next registration steps.
+            </span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="course-application-card">
+
+      <h2>
+        Course Application Form
+      </h2>
+
+      <p class="course-application-introduction">
+        Fields marked with an asterisk are required.
+        Please provide accurate contact information.
+      </p>
+
+      <form
+        id="courseApplicationForm"
+        class="course-application-form"
+        novalidate
+      >
+
+        <input
+          type="hidden"
+          name="language"
+          value="en"
+        >
+
+        <div class="application-form-grid">
+
+          <div class="application-form-group full-width">
+
+            <label for="applicationFullName">
+              Full name *
+            </label>
+
+            <input
+              type="text"
+              id="applicationFullName"
+              name="full_name"
+              autocomplete="name"
+              placeholder="Enter the student's full name"
+              required
+            >
+
+          </div>
+
+          <div class="application-form-group">
+
+            <label for="applicationStudentPhone">
+              Student phone number *
+            </label>
+
+            <input
+              type="tel"
+              id="applicationStudentPhone"
+              name="student_phone"
+              autocomplete="tel"
+              placeholder="+998 90 123 45 67"
+              required
+            >
+
+          </div>
+
+          <div class="application-form-group">
+
+            <label for="applicationParentPhone">
+              Parent phone number
+            </label>
+
+            <input
+              type="tel"
+              id="applicationParentPhone"
+              name="parent_phone"
+              placeholder="+998 90 123 45 67"
+            >
+
+          </div>
+
+          <div class="application-form-group">
+
+            <label for="applicationAge">
+              Student age
+            </label>
+
+            <input
+              type="number"
+              id="applicationAge"
+              name="age"
+              min="5"
+              max="100"
+              placeholder="For example: 16"
+            >
+
+          </div>
+
+          <div class="application-form-group">
+
+            <label for="applicationPreferredTime">
+              Preferred lesson time
+            </label>
+
+            <select
+              id="applicationPreferredTime"
+              name="preferred_time"
+            >
+
+              <option value="">
+                Select preferred time
+              </option>
+
+              <option value="Morning">
+                Morning
+              </option>
+
+              <option value="Afternoon">
+                Afternoon
+              </option>
+
+              <option value="Evening">
+                Evening
+              </option>
+
+              <option value="Flexible">
+                Flexible
+              </option>
+
+            </select>
+
+          </div>
+
+          <div class="application-form-group full-width">
+
+            <label for="applicationCourse">
+              Course *
+            </label>
+
+            <select
+              id="applicationCourse"
+              name="course_name"
+              required
+            >
+
+              <option value="">
+                Select a course
+              </option>
+
+              <option value="Mathematics">
+                Mathematics
+              </option>
+
+              <option value="Russian Language">
+                Russian Language
+              </option>
+
+              <option value="English Language">
+                English Language
+              </option>
+
+              <option value="Information Technology">
+                Information Technology
+              </option>
+
+              <option value="Biology">
+                Biology
+              </option>
+
+              <option value="Chemistry">
+                Chemistry
+              </option>
+
+              <option value="History">
+                History
+              </option>
+
+              <option value="Arabic Language">
+                Arabic Language
+              </option>
+
+              <option value="Turkish Language">
+                Turkish Language
+              </option>
+
+              <option value="Mental Arithmetic">
+                Mental Arithmetic
+              </option>
+
+              <option value="SAT Preparation">
+                SAT Preparation
+              </option>
+
+              <option value="IELTS Preparation">
+                IELTS Preparation
+              </option>
+
+              <option value="CEFR Preparation">
+                CEFR Preparation
+              </option>
+
+              <option value="College Preparation">
+                College Preparation
+              </option>
+
+            </select>
+
+          </div>
+
+          <div class="application-form-group full-width">
+
+            <label for="applicationMessage">
+              Additional information
+            </label>
+
+            <textarea
+              id="applicationMessage"
+              name="message"
+              placeholder="Tell us about the student's level, goals, or any questions."
+            ></textarea>
+
+          </div>
+
+        </div>
+
+        <label class="application-consent">
+
+          <input
+            type="checkbox"
+            name="consent"
+            required
+          >
+
+          <span>
+            I confirm that the information submitted in this form
+            is accurate and may be used by Prime School to contact
+            the student or parent regarding course registration.
+          </span>
+
+        </label>
+
+        <div
+          id="courseApplicationMessage"
+          class="course-application-message"
+          role="alert"
+          aria-live="polite"
+        ></div>
+
+        <button
+          type="submit"
+          id="courseApplicationSubmitButton"
+          class="course-application-submit"
+        >
+          Submit Application
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="section social-section">
+  <div class="container">
+
+    <div class="section-heading">
+
+      <div>
+
+        <p class="section-label">
+          Official online channels
+        </p>
+
+        <h2>
+          Follow Prime School
+        </h2>
+
+      </div>
+
+      <p class="section-introduction">
+        Follow our official pages for announcements,
+        educational activities, events, and course updates.
+      </p>
+
+    </div>
+
+    <div class="social-grid">
+
+      <a
+        href="https://www.instagram.com/primeschool_/"
+        class="social-card"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+
+        <div class="social-icon">
+          IG
+        </div>
+
+        <div>
+
+          <strong>
+            Instagram
+          </strong>
+
+          <span>
+            @primeschool_
+          </span>
+
+        </div>
+
+        <span class="social-arrow">
+          →
+        </span>
+
+      </a>
+
+      <div class="social-card social-card-disabled">
+
+        <div class="social-icon">
+          TG
+        </div>
+
+        <div>
+
+          <strong>
+            Telegram
+          </strong>
+
+          <span>
+            Official link will be added later
+          </span>
+
+        </div>
+
+        <span class="social-arrow">
+          —
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="section">
+  <div class="container communication-notice">
+
+    <div class="communication-icon">
+      ✓
+    </div>
+
+    <div>
+
+      <h2>
+        Official communication notice
+      </h2>
+
+      <p>
+        Official Prime School emails are sent from addresses
+        ending in
+        <strong>@primeschooledu.uz</strong>.
+        Always verify the sender address before responding.
+      </p>
+
+    </div>
+
+  </div>
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+
+<div class="container footer-grid">
+
+  <div class="footer-brand">
+
+    <img
+      src="../assets/images/prime-school-logo.jpg"
+      alt="Prime School logo"
+    >
+
+    <div>
+
+      <strong>
+        Prime School
+      </strong>
+
+      <p>
+        Yuksalish shu yerdan boshlanadi
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="footer-links">
+
+    <a href="../index.html">
+      Home
+    </a>
+
+    <a href="about.html">
+      About
+    </a>
+
+    <a href="courses.html">
+      Courses
+    </a>
+
+    <a href="staff.html">
+      Staff
+    </a>
+
+    <a href="testing-facilities.html">
+      Testing Facilities
+    </a>
+
+    <a href="contact.html">
+      Contact
+    </a>
+
+  </div>
+
+  <div class="footer-location">
+
+    <strong>
+      Contact
+    </strong>
+
+    <p>
+
+      <a href="mailto:info@primeschooledu.uz">
+        info@primeschooledu.uz
+      </a>
+
+    </p>
+
+    <p>
+
+      <a href="tel:+998959586887">
+        +998 95 958 68 87
+      </a>
+
+    </p>
+
+    <p>
+
+      <a
+        href="https://www.instagram.com/primeschool_/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Instagram: @primeschool_
+      </a>
+
+    </p>
+
+    <p>
+      Ohangaron, Tashkent Region
+    </p>
+
+  </div>
+
+</div>
+
+<div class="container footer-bottom">
+
+  <p>
+    © <span id="currentYear"></span> Prime School.
+    All rights reserved.
+  </p>
+
+  <p>
+    Official institutional website
+  </p>
+
+</div>
+
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="../js/supabase-config.js"></script>
+
+  <script src="../js/application-form.js"></script>
+
+  <script src="../js/script.js"></script>
+
+</body>
+</html>
+

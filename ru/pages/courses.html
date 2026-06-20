@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+
+>
+
+  <title>Курсы | Prime School</title>
+
+<meta
+name="description"
+content="Академические, языковые, технологические и экзаменационные курсы Prime School."
+
+>
+
+  <link
+    rel="stylesheet"
+    href="../../css/style.css"
+  >
+
+  <style>
+    .courses-status {
+      grid-column: 1 / -1;
+      padding: 34px 20px;
+      border: 1px solid #dce5f2;
+      border-radius: 16px;
+      background: #ffffff;
+      color: #53627a;
+      font-size: 15px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .courses-status.error {
+      border-color: rgba(198, 40, 40, 0.25);
+      background: rgba(198, 40, 40, 0.06);
+      color: #a51f1f;
+    }
+
+    .course-image-placeholder {
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(
+          135deg,
+          #073eb5,
+          #1d5ee1
+        );
+      color: #ffffff;
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .course-card-content p {
+      white-space: pre-line;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <header class="site-header">
+
+```
+<div class="container navbar">
+
+  <a
+    href="../index.html"
+    class="brand"
+  >
+
+    <img
+      src="../../assets/images/prime-school-logo.jpg"
+      alt="Логотип Prime School"
+      class="brand-logo"
+    >
+
+    <div class="brand-text">
+
+      <strong>
+        Prime School
+      </strong>
+
+      <span>
+        Ахангаран, Узбекистан
+      </span>
+
+    </div>
+
+  </a>
+
+  <button
+    class="menu-button"
+    id="menuButton"
+    type="button"
+    aria-label="Открыть меню навигации"
+    aria-expanded="false"
+    aria-controls="mainNavigation"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav
+    class="main-navigation"
+    id="mainNavigation"
+  >
+
+    <a href="../index.html">
+      Главная
+    </a>
+
+    <a href="about.html">
+      О нас
+    </a>
+
+    <a
+      href="courses.html"
+      class="active"
+    >
+      Курсы
+    </a>
+
+    <a href="staff.html">
+      Сотрудники
+    </a>
+
+    <a href="testing-facilities.html">
+      Тестовый центр
+    </a>
+
+    <a href="contact.html">
+      Контакты
+    </a>
+
+  </nav>
+
+  <div class="language-switcher">
+
+    <a
+      href="../../pages/courses.html"
+      class="language-link"
+      aria-label="English"
+    >
+      EN
+    </a>
+
+    <a
+      href="../../uz/pages/courses.html"
+      class="language-link"
+      aria-label="O‘zbekcha"
+    >
+      UZ
+    </a>
+
+    <a
+      href="courses.html"
+      class="language-link active"
+      aria-label="Русский"
+    >
+      RU
+    </a>
+
+  </div>
+
+</div>
+```
+
+  </header>
+
+  <main>
+
+```
+<section class="page-hero">
+
+  <div class="container page-hero-content">
+
+    <p class="page-label">
+      Академические и языковые программы
+    </p>
+
+    <h1>
+      Курсы Prime School
+    </h1>
+
+    <p>
+      Ознакомьтесь с нашими академическими предметами, иностранными
+      языками, информационными технологиями, подготовкой к международным
+      экзаменам и поступлению в университет.
+    </p>
+
+  </div>
+
+</section>
+
+<section class="section">
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <div>
+
+        <p class="section-label">
+          Наши программы
+        </p>
+
+        <h2>
+          Курсы для академического развития и будущего успеха
+        </h2>
+
+      </div>
+
+      <p class="section-introduction">
+        Prime School предлагает структурированные программы для
+        школьников, изучающих языки, кандидатов международных экзаменов
+        и учащихся, готовящихся к поступлению в зарубежные университеты.
+      </p>
+
+    </div>
+
+    <div
+      class="course-filter-buttons"
+      id="courseFilterButtons"
+    >
+
+      <button
+        class="course-filter-button active"
+        data-filter="all"
+        type="button"
+      >
+        Все курсы
+      </button>
+
+      <button
+        class="course-filter-button"
+        data-filter="academic"
+        type="button"
+      >
+        Академические
+      </button>
+
+      <button
+        class="course-filter-button"
+        data-filter="language"
+        type="button"
+      >
+        Языки
+      </button>
+
+      <button
+        class="course-filter-button"
+        data-filter="technology"
+        type="button"
+      >
+        Технологии
+      </button>
+
+      <button
+        class="course-filter-button"
+        data-filter="exams"
+        type="button"
+      >
+        Подготовка к экзаменам
+      </button>
+
+    </div>
+
+    <div
+      class="courses-grid"
+      id="publicCoursesGrid"
+      aria-live="polite"
+    >
+
+      <div class="courses-status">
+        Курсы Prime School загружаются...
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section contact-section">
+
+  <div class="container contact-card">
+
+    <div>
+
+      <p class="section-label">
+        Регистрация на курс
+      </p>
+
+      <h2>
+        Выберите курс, соответствующий вашим целям
+      </h2>
+
+      <p>
+        Получите информацию о расписании, стоимости, возрастных
+        группах, определении уровня, доступных группах и регистрации.
+      </p>
+
+    </div>
+
+    <a
+      href="contact.html"
+      class="button button-blue"
+    >
+      Связаться с Prime School
+    </a>
+
+  </div>
+
+</section>
+```
+
+  </main>
+
+  <footer class="site-footer">
+
+```
+<div class="container footer-grid">
+
+  <div class="footer-brand">
+
+    <img
+      src="../../assets/images/prime-school-logo.jpg"
+      alt="Логотип Prime School"
+    >
+
+    <div>
+
+      <strong>
+        Prime School
+      </strong>
+
+      <p>
+        Развитие начинается здесь
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="footer-links">
+
+    <a href="../index.html">
+      Главная
+    </a>
+
+    <a href="about.html">
+      О нас
+    </a>
+
+    <a href="courses.html">
+      Курсы
+    </a>
+
+    <a href="staff.html">
+      Сотрудники
+    </a>
+
+    <a href="testing-facilities.html">
+      Тестовый центр
+    </a>
+
+    <a href="contact.html">
+      Контакты
+    </a>
+
+  </div>
+
+  <div class="footer-location">
+
+    <strong>
+      Контакты
+    </strong>
+
+    <p>
+      <a href="mailto:info@primeschooledu.uz">
+        info@primeschooledu.uz
+      </a>
+    </p>
+
+    <p>
+      <a href="tel:+998959586887">
+        +998 95 958 68 87
+      </a>
+    </p>
+
+    <p>
+      <a
+        href="https://www.instagram.com/primeschool_/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Instagram: @primeschool_
+      </a>
+    </p>
+
+    <p>
+      Ахангаран, Ташкентская область
+    </p>
+
+  </div>
+
+</div>
+
+<div class="container footer-bottom">
+
+  <p>
+    © <span id="currentYear"></span> Prime School.
+    Все права защищены.
+  </p>
+
+  <p>
+    Официальный сайт учреждения
+  </p>
+
+</div>
+```
+
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="../../js/supabase-config.js"></script>
+
+  <script src="../../js/script.js"></script>
+
+  <script>
+    document.addEventListener(
+      "DOMContentLoaded",
+      function () {
+        const coursesGrid =
+          document.getElementById(
+            "publicCoursesGrid"
+          );
+
+        const filterContainer =
+          document.getElementById(
+            "courseFilterButtons"
+          );
+
+        let allCourses = [];
+        let currentFilter = "all";
+
+        function escapeHtml(value) {
+          const temporaryElement =
+            document.createElement("div");
+
+          temporaryElement.textContent =
+            String(
+              value === null ||
+              value === undefined
+                ? ""
+                : value
+            );
+
+          return temporaryElement.innerHTML;
+        }
+
+        function normalizeCategory(category) {
+          const value =
+            String(category || "")
+              .trim()
+              .toLowerCase();
+
+          const allowedCategories = [
+            "academic",
+            "language",
+            "technology",
+            "exams"
+          ];
+
+          if (
+            allowedCategories.includes(
+              value
+            )
+          ) {
+            return value;
+          }
+
+          return "academic";
+        }
+
+        function getCategoryLabel(category) {
+          const labels = {
+            academic: "Академический курс",
+            language: "Языковой курс",
+            technology: "Технологии",
+            exams: "Подготовка к экзамену"
+          };
+
+          return labels[
+            normalizeCategory(category)
+          ];
+        }
+
+        function getCourseInitials(name) {
+          const words =
+            String(name || "")
+              .trim()
+              .split(/\s+/)
+              .filter(Boolean);
+
+          if (words.length === 0) {
+            return "PS";
+          }
+
+          if (words.length === 1) {
+            return words[0]
+              .substring(0, 2)
+              .toUpperCase();
+          }
+
+          return (
+            words[0].charAt(0) +
+            words[
+              words.length - 1
+            ].charAt(0)
+          ).toUpperCase();
+        }
+
+        function createCourseCard(course) {
+          const courseName =
+            escapeHtml(
+              course.name_ru ||
+              course.name_en ||
+              "Курс Prime School"
+            );
+
+          const courseDescription =
+            escapeHtml(
+              course.description_ru ||
+              course.description_en ||
+              "Свяжитесь с Prime School, чтобы получить информацию о расписании, уровнях, стоимости и регистрации."
+            );
+
+          const courseCategory =
+            normalizeCategory(
+              course.category
+            );
+
+          const categoryLabel =
+            escapeHtml(
+              getCategoryLabel(
+                courseCategory
+              )
+            );
+
+          const courseSlug =
+            encodeURIComponent(
+              course.slug || ""
+            );
+
+          let imageContent = "";
+
+          if (course.image_url) {
+            imageContent =
+              '<img src="' +
+              escapeHtml(
+                course.image_url
+              ) +
+              '" alt="' +
+              courseName +
+              '" class="course-image" loading="lazy">';
+          } else {
+            imageContent =
+              '<div class="course-image-placeholder">' +
+              escapeHtml(
+                getCourseInitials(
+                  course.name_ru ||
+                  course.name_en
+                )
+              ) +
+              "</div>";
+          }
+
+          return (
+            '<article class="course-card" data-category="' +
+            courseCategory +
+            '">' +
+
+            '<div class="course-image-wrapper">' +
+
+            imageContent +
+
+            '<span class="course-category">' +
+            categoryLabel +
+            "</span>" +
+
+            "</div>" +
+
+            '<div class="course-card-content">' +
+
+            "<h3>" +
+            courseName +
+            "</h3>" +
+
+            "<p>" +
+            courseDescription +
+            "</p>" +
+
+            '<a href="contact.html?course=' +
+            courseSlug +
+            '">' +
+            "Узнать о курсе " +
+            courseName +
+            " →" +
+            "</a>" +
+
+            "</div>" +
+
+            "</article>"
+          );
+        }
+
+        function renderCourses() {
+          if (!coursesGrid) {
+            return;
+          }
+
+          const filteredCourses =
+            currentFilter === "all"
+              ? allCourses
+              : allCourses.filter(
+                  function (course) {
+                    return (
+                      normalizeCategory(
+                        course.category
+                      ) ===
+                      currentFilter
+                    );
+                  }
+                );
+
+          if (
+            filteredCourses.length === 0
+          ) {
+            coursesGrid.innerHTML =
+              '<div class="courses-status">' +
+              "В этой категории пока нет активных курсов." +
+              "</div>";
+
+            return;
+          }
+
+          let cards = "";
+
+          filteredCourses.forEach(
+            function (course) {
+              cards +=
+                createCourseCard(
+                  course
+                );
+            }
+          );
+
+          coursesGrid.innerHTML =
+            cards;
+        }
+
+        function activateFilterButton(
+          clickedButton
+        ) {
+          if (!filterContainer) {
+            return;
+          }
+
+          const buttons =
+            filterContainer
+              .querySelectorAll(
+                ".course-filter-button"
+              );
+
+          buttons.forEach(
+            function (button) {
+              button.classList.remove(
+                "active"
+              );
+            }
+          );
+
+          clickedButton.classList.add(
+            "active"
+          );
+        }
+
+        async function loadCourses() {
+          if (!coursesGrid) {
+            return;
+          }
+
+          try {
+            if (
+              !window.supabaseClient
+            ) {
+              throw new Error(
+                "Подключение к Supabase не загрузилось."
+              );
+            }
+
+            const result =
+              await window.supabaseClient
+                .from("courses")
+                .select("*")
+                .eq(
+                  "is_active",
+                  true
+                )
+                .order(
+                  "sort_order",
+                  {
+                    ascending: true
+                  }
+                );
+
+            if (result.error) {
+              throw result.error;
+            }
+
+            allCourses =
+              result.data || [];
+
+            renderCourses();
+          } catch (error) {
+            console.error(
+              "Ошибка загрузки курсов:",
+              error
+            );
+
+            coursesGrid.innerHTML =
+              '<div class="courses-status error">' +
+              "Не удалось загрузить курсы. Ошибка: " +
+              escapeHtml(
+                error &&
+                error.message
+                  ? error.message
+                  : "Неизвестная ошибка"
+              ) +
+              "</div>";
+          }
+        }
+
+        if (filterContainer) {
+          filterContainer.addEventListener(
+            "click",
+            function (event) {
+              const clickedButton =
+                event.target.closest(
+                  ".course-filter-button"
+                );
+
+              if (!clickedButton) {
+                return;
+              }
+
+              currentFilter =
+                clickedButton.getAttribute(
+                  "data-filter"
+                ) || "all";
+
+              activateFilterButton(
+                clickedButton
+              );
+
+              renderCourses();
+            }
+          );
+        }
+
+        loadCourses();
+      }
+    );
+  </script>
+
+</body>
+</html>
+

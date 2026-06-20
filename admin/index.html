@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+
+>
+
+  <title>Admin Login | Prime School</title>
+
+<meta
+name="robots"
+content="noindex, nofollow"
+
+>
+
+  <link
+    rel="stylesheet"
+    href="../css/style.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="../css/admin.css"
+  >
+</head>
+
+<body class="admin-login-page">
+
+  <main class="admin-login-layout">
+
+```
+<section class="admin-login-card">
+
+  <a
+    href="../index.html"
+    class="admin-login-brand"
+  >
+
+    <img
+      src="../assets/images/prime-school-logo.jpg"
+      alt="Prime School logo"
+    >
+
+    <div>
+
+      <strong>
+        Prime School
+      </strong>
+
+      <span>
+        Administration Portal
+      </span>
+
+    </div>
+
+  </a>
+
+  <div class="admin-login-heading">
+
+    <p class="admin-eyebrow">
+      Secure administration
+    </p>
+
+    <h1>
+      Admin Login
+    </h1>
+
+    <p>
+      Sign in using your authorized Prime School administrator account.
+    </p>
+
+  </div>
+
+  <form
+    id="adminLoginForm"
+    class="admin-login-form"
+    novalidate
+  >
+
+    <div class="admin-form-group">
+
+      <label for="adminEmail">
+        Email address
+      </label>
+
+      <input
+        type="email"
+        id="adminEmail"
+        name="email"
+        autocomplete="email"
+        placeholder="admin@primeschooledu.uz"
+        required
+      >
+
+    </div>
+
+    <div class="admin-form-group">
+
+      <label for="adminPassword">
+        Password
+      </label>
+
+      <div class="admin-password-wrapper">
+
+        <input
+          type="password"
+          id="adminPassword"
+          name="password"
+          autocomplete="current-password"
+          placeholder="Enter your password"
+          minlength="8"
+          required
+        >
+
+        <button
+          type="button"
+          id="togglePasswordButton"
+          class="admin-password-toggle"
+          aria-label="Show password"
+        >
+          Show
+        </button>
+
+      </div>
+
+    </div>
+
+    <div
+      id="adminLoginMessage"
+      class="admin-form-message"
+      role="alert"
+      aria-live="polite"
+    ></div>
+
+    <button
+      type="submit"
+      id="adminLoginButton"
+      class="admin-submit-button"
+    >
+      Sign In
+    </button>
+
+  </form>
+
+  <div class="admin-login-footer">
+
+    <a href="../index.html">
+      ← Return to Prime School website
+    </a>
+
+    <p>
+      Authorized staff only
+    </p>
+
+  </div>
+
+</section>
+```
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="../js/supabase-config.js"></script>
+
+  <script src="../js/admin-auth.js"></script>
+
+</body>
+</html>
